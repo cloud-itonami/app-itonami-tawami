@@ -1,1 +1,6 @@
 data/
+.nbb/
+node_modules/
+.agent-output/
+osdk/generated/dist/
+osdk/schema-lock.json

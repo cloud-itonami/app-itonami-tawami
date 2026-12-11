@@ -1,0 +1,76 @@
+{
+  "ontologyRid": "ri.ontology.itonami.ontology.app-itonami-tawami",
+  "ontologyApiName": "app-itonami-tawami",
+  "sdkSha256": "de7328959c047bf47f6af25e81b8c73826dd2a414bbf04d530562c6f7e805f67",
+  "fileCount": 17,
+  "files": [
+    {
+      "path": "OntologyMetadata.ts",
+      "sha256": "8413432360ca06f790cee35edba3c0eb81288e46db37b5f24958e0c8bd2ec6b0"
+    },
+    {
+      "path": "index.ts",
+      "sha256": "f15170344843a1ac83e37a29b3badbccb83412f26737f57ff8c61bca0e84b3c4"
+    },
+    {
+      "path": "ontology/actions.ts",
+      "sha256": "29d33393db57caf9eb369f1b7eb81b681cbbdb76926a5fd1a35c51f9764af7c0"
+    },
+    {
+      "path": "ontology/actions/appendFlexibilityTx.ts",
+      "sha256": "27c5e1a67e623869153a12071ae6f4772ccdacd468be2394ee95122e79fcfa8c"
+    },
+    {
+      "path": "ontology/actions/computeClassAggregate.ts",
+      "sha256": "20e45b7a49c8c0a0b0b6b5c722b7cc27227252dc8208b69a89022bda3632549c"
+    },
+    {
+      "path": "ontology/actions/prepareMioFlowClaim.ts",
+      "sha256": "1b917ed70ee907258d26ac72ac9ec9d8b1373a3c962383283d8f63cc7b842c7e"
+    },
+    {
+      "path": "ontology/actions/recordTawamiVerification.ts",
+      "sha256": "e1b0505d6f5e7b80cde4cc8f8e724b0977902259acac202cc30be09a20b4d970"
+    },
+    {
+      "path": "ontology/actions/registerFlexibilityAsset.ts",
+      "sha256": "d18434d1363d37e53a51bb314999dad3bb11fb33dcaf7c9e878513f2f1dedd36"
+    },
+    {
+      "path": "ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "ontology/interfaces.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "ontology/objects.ts",
+      "sha256": "e796e99e79bdd39b54b4b5d99e16714633f14e09206469d19b18f7cd23d8347a"
+    },
+    {
+      "path": "ontology/objects/FlexibilityAsset.ts",
+      "sha256": "1c784564e495a8eed6b2bd52a7d82401bbf72cfb45b2b2eea5b527c6dfb740f3"
+    },
+    {
+      "path": "ontology/objects/FlexibilityLedgerTx.ts",
+      "sha256": "b40c866b39ce7bf16a03e459dfc2fa578ac2eb0de5c0ae3b2e81b5a8c7856b0a"
+    },
+    {
+      "path": "ontology/objects/MioFlowClaim.ts",
+      "sha256": "341673dcfaf9a944aa17fb10812c7068000b4c76ffe9eca60566c56edc349905"
+    },
+    {
+      "path": "ontology/objects/ResourceClassAggregate.ts",
+      "sha256": "ff7da9a1fe20196d8a764ccc091a557b8de3e9099ece878bb08b8c54c0f7e4a4"
+    },
+    {
+      "path": "ontology/objects/TawamiBuildVerification.ts",
+      "sha256": "64cebbef532cb392793d80772aa7b9653e6d2b4a582014bc733bbcbbc1769e05"
+    },
+    {
+      "path": "ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}

@@ -19,22 +19,41 @@ best-use **mio flow-class** (battery/heat-pump → peak-shave · EV/cold-store �
 renewable-absorb · datacenter → compute-routing · industrial → flexibility). When a
 flexibility is actually *used*, it becomes a 澪 mio flow-improvement claim (R1).
 
-## Gates
+## Gates (G1–G7)
 
 - **G1 map-not-dispatch** — tawami maps flexibility; it never issues a dispatch/curtail
-  order. No `:tawami/dispatch` attribute exists. hikari actuates under Council gate.
+  order. No `:tawami/dispatch` or `:tawami/curtail-order` attribute exists. hikari actuates
+  under Council gate.
 - **G2 aggregate-first-no-person** — no per-person load profile; `:tawami.person/*` is
   structurally absent (Rider §2(c) reciprocity).
-- **G3 no-trade-no-signal** — flexibility is observed, never traded.
-- **G5 reciprocal-reward** — provision earns non-monetary decaying moyai credit (cash≡0).
-- **G7 no-server-key** — telemetry ingest + claim submission are operator/member-gated.
+- **G3 no-trade-no-signal** — flexibility is observed, never traded (`:tawami/trade`,
+  `:tawami/signal` absent).
+- **G4 kotoba-eavt-native** — append-only content-addressed EAVT commit-DAG with SHA-256
+  `txCid` chaining (`"b" + sha256(canonical)`).
+- **G5 reciprocal-reward** — provision earns non-monetary decaying moyai credit (`cash === 0`).
+- **G6 murakumo-only-narration** — narration via Murakumo no-VKE mesh (default-preferred).
+- **G7 no-server-key** — observation-only / local-only / zero egress (`egressPermitted === false`);
+  telemetry ingest + claim submission are operator/member-gated.
 
-## Run
+## Run (`pnpm` + Zero-`.sh`/Zero-`.mjs` + Palantir Foundry OSDK)
+
+Requires Node 24 (`>=22.18 <25`) and `pnpm@10.17.1`. All operational scripts are typed `.mts`.
 
 ```bash
-./20-actors/tawami/run_tests.sh                                   # 20 tests / 134 assertions
-kbb --classpath 20-actors 20-actors/tawami/methods/analyze.cljc    # render the flexibility map
-kbb --classpath 20-actors 20-actors/tawami/methods/autorun.cljc    # one heartbeat → append (idempotent-by-content)
+pnpm install
+pnpm run check                                 # deterministic OSDK check + tsc + OSDK/EDN/script tests
+pnpm run test:cljk                             # 5/5 kbb .cljk suites via scripts/run-tests.mts
+pnpm run app:test                              # ClojureScript build.mts + local-only.test.mts
+pnpm run osdk -- status                        # OSDK manifest, hygiene, and charter status
+pnpm run osdk -- validate                      # end-to-end VALIDATE_ONLY -> VALIDATE_AND_EXECUTE check
+pnpm run generate:sdk                          # regenerate deterministic osdk/generated artifacts
+```
+
+Domain CLIs (`kbb`):
+
+```bash
+kbb --classpath src src/tawami/methods/analyze.cljk   # render the flexibility map
+kbb --classpath src src/tawami/methods/autorun.cljk   # one heartbeat → append (idempotent-by-content)
 ```
 
 OBSERVATION ONLY. A flexibility map, **never a dispatch order**.
