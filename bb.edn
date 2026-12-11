@@ -5,4 +5,4 @@
         ;; only from nbb.edn, so every project file this repo has names it.
         io.github.kotoba-lang/edn {:git/sha "79dba32c8892058842c57783f06a2dfe4601aeb0"}}
  :tasks {:test {:doc "Run tawami standalone tests"
-                :task (shell "./run_tests.sh")}}}
+                :task (shell "node" "scripts/run-tests.mts" "--runner" "bb-staged")}}}

@@ -1,0 +1,2606 @@
+{
+  "interfaceTypes": {},
+  "sharedPropertyTypes": {},
+  "objectTypes": {
+    "FlexibilityAsset": {
+      "objectType": {
+        "apiName": "FlexibilityAsset",
+        "displayName": "Flexibility Asset",
+        "pluralDisplayName": "",
+        "primaryKey": "assetId",
+        "titleProperty": "name",
+        "icon": {
+          "type": "blueprint",
+          "color": "#2D72D2",
+          "name": "cube"
+        },
+        "status": "ACTIVE",
+        "properties": {
+          "assetId": {
+            "displayName": "AssetId",
+            "rid": "ri.FlexibilityAsset.assetId",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "aggregateId": {
+            "displayName": "AggregateId",
+            "rid": "ri.FlexibilityAsset.aggregateId",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "name": {
+            "displayName": "Name",
+            "rid": "ri.FlexibilityAsset.name",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "resourceClass": {
+            "displayName": "ResourceClass",
+            "rid": "ri.FlexibilityAsset.resourceClass",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "responseTimeMin": {
+            "displayName": "ResponseTimeMin",
+            "rid": "ri.FlexibilityAsset.responseTimeMin",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "double"
+            },
+            "typeClasses": []
+          },
+          "durationMin": {
+            "displayName": "DurationMin",
+            "rid": "ri.FlexibilityAsset.durationMin",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "double"
+            },
+            "typeClasses": []
+          },
+          "shiftableKw": {
+            "displayName": "ShiftableKw",
+            "rid": "ri.FlexibilityAsset.shiftableKw",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "double"
+            },
+            "typeClasses": []
+          },
+          "advanceWindowH": {
+            "displayName": "AdvanceWindowH",
+            "rid": "ri.FlexibilityAsset.advanceWindowH",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "double"
+            },
+            "typeClasses": []
+          },
+          "deferWindowH": {
+            "displayName": "DeferWindowH",
+            "rid": "ri.FlexibilityAsset.deferWindowH",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "double"
+            },
+            "typeClasses": []
+          },
+          "availability": {
+            "displayName": "Availability",
+            "rid": "ri.FlexibilityAsset.availability",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "double"
+            },
+            "typeClasses": []
+          },
+          "responsiveness": {
+            "displayName": "Responsiveness",
+            "rid": "ri.FlexibilityAsset.responsiveness",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "double"
+            },
+            "typeClasses": []
+          },
+          "energyCapacityKwh": {
+            "displayName": "EnergyCapacityKwh",
+            "rid": "ri.FlexibilityAsset.energyCapacityKwh",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "double"
+            },
+            "typeClasses": []
+          },
+          "shiftability": {
+            "displayName": "Shiftability",
+            "rid": "ri.FlexibilityAsset.shiftability",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "double"
+            },
+            "typeClasses": []
+          },
+          "flexValue": {
+            "displayName": "FlexValue",
+            "rid": "ri.FlexibilityAsset.flexValue",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "double"
+            },
+            "typeClasses": []
+          },
+          "tier": {
+            "displayName": "Tier",
+            "rid": "ri.FlexibilityAsset.tier",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "bestUse": {
+            "displayName": "BestUse",
+            "rid": "ri.FlexibilityAsset.bestUse",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "sourcing": {
+            "displayName": "Sourcing",
+            "rid": "ri.FlexibilityAsset.sourcing",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "source": {
+            "displayName": "Source",
+            "rid": "ri.FlexibilityAsset.source",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "egressPermitted": {
+            "displayName": "EgressPermitted",
+            "rid": "ri.FlexibilityAsset.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "boolean"
+            },
+            "typeClasses": []
+          },
+          "dryRunVerified": {
+            "displayName": "DryRunVerified",
+            "rid": "ri.FlexibilityAsset.dryRunVerified",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "boolean"
+            },
+            "typeClasses": []
+          },
+          "executionMode": {
+            "displayName": "ExecutionMode",
+            "rid": "ri.FlexibilityAsset.executionMode",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "validationDigest": {
+            "displayName": "ValidationDigest",
+            "rid": "ri.FlexibilityAsset.validationDigest",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "status": {
+            "displayName": "Status",
+            "rid": "ri.FlexibilityAsset.status",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "recordedAt": {
+            "displayName": "RecordedAt",
+            "rid": "ri.FlexibilityAsset.recordedAt",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "timestamp"
+            },
+            "typeClasses": []
+          }
+        },
+        "rid": "ri.FlexibilityAsset",
+        "aliases": [],
+        "datasources": []
+      },
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "sharedPropertyTypeMapping": {},
+      "linkTypes": [
+        {
+          "linkTypeRid": "ri.ResourceClassAggregate.class-aggregate-assets.FlexibilityAsset",
+          "status": "ACTIVE",
+          "apiName": "classAggregate",
+          "displayName": "ClassAggregate",
+          "objectTypeApiName": "ResourceClassAggregate",
+          "cardinality": "ONE",
+          "foreignKeyPropertyApiName": "aggregateId"
+        },
+        {
+          "linkTypeRid": "ri.FlexibilityAsset.asset-ledger-txs.FlexibilityLedgerTx",
+          "status": "ACTIVE",
+          "cardinality": "MANY",
+          "apiName": "ledgerTxs",
+          "displayName": "LedgerTxs",
+          "objectTypeApiName": "FlexibilityLedgerTx"
+        },
+        {
+          "linkTypeRid": "ri.FlexibilityAsset.asset-mio-claims.MioFlowClaim",
+          "status": "ACTIVE",
+          "cardinality": "MANY",
+          "apiName": "mioClaims",
+          "displayName": "MioClaims",
+          "objectTypeApiName": "MioFlowClaim"
+        }
+      ]
+    },
+    "ResourceClassAggregate": {
+      "objectType": {
+        "apiName": "ResourceClassAggregate",
+        "displayName": "Resource Class Aggregate",
+        "pluralDisplayName": "",
+        "primaryKey": "aggregateId",
+        "titleProperty": "resourceClass",
+        "icon": {
+          "type": "blueprint",
+          "color": "#2D72D2",
+          "name": "cube"
+        },
+        "status": "ACTIVE",
+        "properties": {
+          "aggregateId": {
+            "displayName": "AggregateId",
+            "rid": "ri.ResourceClassAggregate.aggregateId",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "resourceClass": {
+            "displayName": "ResourceClass",
+            "rid": "ri.ResourceClassAggregate.resourceClass",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "bestUse": {
+            "displayName": "BestUse",
+            "rid": "ri.ResourceClassAggregate.bestUse",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "assetCount": {
+            "displayName": "AssetCount",
+            "rid": "ri.ResourceClassAggregate.assetCount",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "integer"
+            },
+            "typeClasses": []
+          },
+          "totalFlexValue": {
+            "displayName": "TotalFlexValue",
+            "rid": "ri.ResourceClassAggregate.totalFlexValue",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "double"
+            },
+            "typeClasses": []
+          },
+          "meanResponsiveness": {
+            "displayName": "MeanResponsiveness",
+            "rid": "ri.ResourceClassAggregate.meanResponsiveness",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "double"
+            },
+            "typeClasses": []
+          },
+          "targetAssetCount": {
+            "displayName": "TargetAssetCount",
+            "rid": "ri.ResourceClassAggregate.targetAssetCount",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "integer"
+            },
+            "typeClasses": []
+          },
+          "coverageGap": {
+            "displayName": "CoverageGap",
+            "rid": "ri.ResourceClassAggregate.coverageGap",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "integer"
+            },
+            "typeClasses": []
+          },
+          "egressPermitted": {
+            "displayName": "EgressPermitted",
+            "rid": "ri.ResourceClassAggregate.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "boolean"
+            },
+            "typeClasses": []
+          },
+          "dryRunVerified": {
+            "displayName": "DryRunVerified",
+            "rid": "ri.ResourceClassAggregate.dryRunVerified",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "boolean"
+            },
+            "typeClasses": []
+          },
+          "executionMode": {
+            "displayName": "ExecutionMode",
+            "rid": "ri.ResourceClassAggregate.executionMode",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "validationDigest": {
+            "displayName": "ValidationDigest",
+            "rid": "ri.ResourceClassAggregate.validationDigest",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "status": {
+            "displayName": "Status",
+            "rid": "ri.ResourceClassAggregate.status",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "computedAt": {
+            "displayName": "ComputedAt",
+            "rid": "ri.ResourceClassAggregate.computedAt",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "timestamp"
+            },
+            "typeClasses": []
+          }
+        },
+        "rid": "ri.ResourceClassAggregate",
+        "aliases": [],
+        "datasources": []
+      },
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "sharedPropertyTypeMapping": {},
+      "linkTypes": [
+        {
+          "linkTypeRid": "ri.ResourceClassAggregate.class-aggregate-assets.FlexibilityAsset",
+          "status": "ACTIVE",
+          "cardinality": "MANY",
+          "apiName": "assets",
+          "displayName": "Assets",
+          "objectTypeApiName": "FlexibilityAsset"
+        }
+      ]
+    },
+    "FlexibilityLedgerTx": {
+      "objectType": {
+        "apiName": "FlexibilityLedgerTx",
+        "displayName": "Flexibility Ledger Tx",
+        "pluralDisplayName": "",
+        "primaryKey": "txId",
+        "titleProperty": "txCid",
+        "icon": {
+          "type": "blueprint",
+          "color": "#2D72D2",
+          "name": "cube"
+        },
+        "status": "ACTIVE",
+        "properties": {
+          "txId": {
+            "displayName": "TxId",
+            "rid": "ri.FlexibilityLedgerTx.txId",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "assetId": {
+            "displayName": "AssetId",
+            "rid": "ri.FlexibilityLedgerTx.assetId",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "asOf": {
+            "displayName": "AsOf",
+            "rid": "ri.FlexibilityLedgerTx.asOf",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "prevCid": {
+            "displayName": "PrevCid",
+            "rid": "ri.FlexibilityLedgerTx.prevCid",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "txCid": {
+            "displayName": "TxCid",
+            "rid": "ri.FlexibilityLedgerTx.txCid",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "datomCount": {
+            "displayName": "DatomCount",
+            "rid": "ri.FlexibilityLedgerTx.datomCount",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "integer"
+            },
+            "typeClasses": []
+          },
+          "datomsJson": {
+            "displayName": "DatomsJson",
+            "rid": "ri.FlexibilityLedgerTx.datomsJson",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "derivedFlag": {
+            "displayName": "DerivedFlag",
+            "rid": "ri.FlexibilityLedgerTx.derivedFlag",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "boolean"
+            },
+            "typeClasses": []
+          },
+          "sourcing": {
+            "displayName": "Sourcing",
+            "rid": "ri.FlexibilityLedgerTx.sourcing",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "egressPermitted": {
+            "displayName": "EgressPermitted",
+            "rid": "ri.FlexibilityLedgerTx.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "boolean"
+            },
+            "typeClasses": []
+          },
+          "dryRunVerified": {
+            "displayName": "DryRunVerified",
+            "rid": "ri.FlexibilityLedgerTx.dryRunVerified",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "boolean"
+            },
+            "typeClasses": []
+          },
+          "executionMode": {
+            "displayName": "ExecutionMode",
+            "rid": "ri.FlexibilityLedgerTx.executionMode",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "validationDigest": {
+            "displayName": "ValidationDigest",
+            "rid": "ri.FlexibilityLedgerTx.validationDigest",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "status": {
+            "displayName": "Status",
+            "rid": "ri.FlexibilityLedgerTx.status",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "appendedAt": {
+            "displayName": "AppendedAt",
+            "rid": "ri.FlexibilityLedgerTx.appendedAt",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "timestamp"
+            },
+            "typeClasses": []
+          }
+        },
+        "rid": "ri.FlexibilityLedgerTx",
+        "aliases": [],
+        "datasources": []
+      },
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "sharedPropertyTypeMapping": {},
+      "linkTypes": [
+        {
+          "linkTypeRid": "ri.FlexibilityAsset.asset-ledger-txs.FlexibilityLedgerTx",
+          "status": "ACTIVE",
+          "apiName": "asset",
+          "displayName": "Asset",
+          "objectTypeApiName": "FlexibilityAsset",
+          "cardinality": "ONE",
+          "foreignKeyPropertyApiName": "assetId"
+        }
+      ]
+    },
+    "MioFlowClaim": {
+      "objectType": {
+        "apiName": "MioFlowClaim",
+        "displayName": "Mio Flow Claim",
+        "pluralDisplayName": "",
+        "primaryKey": "claimId",
+        "titleProperty": "name",
+        "icon": {
+          "type": "blueprint",
+          "color": "#2D72D2",
+          "name": "cube"
+        },
+        "status": "ACTIVE",
+        "properties": {
+          "claimId": {
+            "displayName": "ClaimId",
+            "rid": "ri.MioFlowClaim.claimId",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "assetId": {
+            "displayName": "AssetId",
+            "rid": "ri.MioFlowClaim.assetId",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "name": {
+            "displayName": "Name",
+            "rid": "ri.MioFlowClaim.name",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "flowClass": {
+            "displayName": "FlowClass",
+            "rid": "ri.MioFlowClaim.flowClass",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "sourceActor": {
+            "displayName": "SourceActor",
+            "rid": "ri.MioFlowClaim.sourceActor",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "orderDeltaKwh": {
+            "displayName": "OrderDeltaKwh",
+            "rid": "ri.MioFlowClaim.orderDeltaKwh",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "double"
+            },
+            "typeClasses": []
+          },
+          "baselineMethod": {
+            "displayName": "BaselineMethod",
+            "rid": "ri.MioFlowClaim.baselineMethod",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "additionality": {
+            "displayName": "Additionality",
+            "rid": "ri.MioFlowClaim.additionality",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "double"
+            },
+            "typeClasses": []
+          },
+          "measurementSource": {
+            "displayName": "MeasurementSource",
+            "rid": "ri.MioFlowClaim.measurementSource",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "doubleCountKey": {
+            "displayName": "DoubleCountKey",
+            "rid": "ri.MioFlowClaim.doubleCountKey",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "leakage": {
+            "displayName": "Leakage",
+            "rid": "ri.MioFlowClaim.leakage",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "double"
+            },
+            "typeClasses": []
+          },
+          "rewardMechanism": {
+            "displayName": "RewardMechanism",
+            "rid": "ri.MioFlowClaim.rewardMechanism",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "cash": {
+            "displayName": "Cash",
+            "rid": "ri.MioFlowClaim.cash",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "double"
+            },
+            "typeClasses": []
+          },
+          "egressPermitted": {
+            "displayName": "EgressPermitted",
+            "rid": "ri.MioFlowClaim.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "boolean"
+            },
+            "typeClasses": []
+          },
+          "dryRunVerified": {
+            "displayName": "DryRunVerified",
+            "rid": "ri.MioFlowClaim.dryRunVerified",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "boolean"
+            },
+            "typeClasses": []
+          },
+          "executionMode": {
+            "displayName": "ExecutionMode",
+            "rid": "ri.MioFlowClaim.executionMode",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "validationDigest": {
+            "displayName": "ValidationDigest",
+            "rid": "ri.MioFlowClaim.validationDigest",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "status": {
+            "displayName": "Status",
+            "rid": "ri.MioFlowClaim.status",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "preparedAt": {
+            "displayName": "PreparedAt",
+            "rid": "ri.MioFlowClaim.preparedAt",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "timestamp"
+            },
+            "typeClasses": []
+          }
+        },
+        "rid": "ri.MioFlowClaim",
+        "aliases": [],
+        "datasources": []
+      },
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "sharedPropertyTypeMapping": {},
+      "linkTypes": [
+        {
+          "linkTypeRid": "ri.FlexibilityAsset.asset-mio-claims.MioFlowClaim",
+          "status": "ACTIVE",
+          "apiName": "asset",
+          "displayName": "Asset",
+          "objectTypeApiName": "FlexibilityAsset",
+          "cardinality": "ONE",
+          "foreignKeyPropertyApiName": "assetId"
+        }
+      ]
+    },
+    "TawamiBuildVerification": {
+      "objectType": {
+        "apiName": "TawamiBuildVerification",
+        "displayName": "Tawami Build Verification",
+        "pluralDisplayName": "",
+        "primaryKey": "verificationId",
+        "titleProperty": "packageId",
+        "icon": {
+          "type": "blueprint",
+          "color": "#2D72D2",
+          "name": "cube"
+        },
+        "status": "ACTIVE",
+        "properties": {
+          "verificationId": {
+            "displayName": "VerificationId",
+            "rid": "ri.TawamiBuildVerification.verificationId",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "packageId": {
+            "displayName": "PackageId",
+            "rid": "ri.TawamiBuildVerification.packageId",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "version": {
+            "displayName": "Version",
+            "rid": "ri.TawamiBuildVerification.version",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "executionPlane": {
+            "displayName": "ExecutionPlane",
+            "rid": "ri.TawamiBuildVerification.executionPlane",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "sdkSha256": {
+            "displayName": "SdkSha256",
+            "rid": "ri.TawamiBuildVerification.sdkSha256",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "runtimePinSha256": {
+            "displayName": "RuntimePinSha256",
+            "rid": "ri.TawamiBuildVerification.runtimePinSha256",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "consentCssSha256": {
+            "displayName": "ConsentCssSha256",
+            "rid": "ri.TawamiBuildVerification.consentCssSha256",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "cljsTextPinSha256": {
+            "displayName": "CljsTextPinSha256",
+            "rid": "ri.TawamiBuildVerification.cljsTextPinSha256",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "cljkSuitesPassed": {
+            "displayName": "CljkSuitesPassed",
+            "rid": "ri.TawamiBuildVerification.cljkSuitesPassed",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "integer"
+            },
+            "typeClasses": []
+          },
+          "zeroShellAndMjsVerified": {
+            "displayName": "ZeroShellAndMjsVerified",
+            "rid": "ri.TawamiBuildVerification.zeroShellAndMjsVerified",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "boolean"
+            },
+            "typeClasses": []
+          },
+          "egressPermitted": {
+            "displayName": "EgressPermitted",
+            "rid": "ri.TawamiBuildVerification.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "boolean"
+            },
+            "typeClasses": []
+          },
+          "noServerKeyVerified": {
+            "displayName": "NoServerKeyVerified",
+            "rid": "ri.TawamiBuildVerification.noServerKeyVerified",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "boolean"
+            },
+            "typeClasses": []
+          },
+          "dryRunVerified": {
+            "displayName": "DryRunVerified",
+            "rid": "ri.TawamiBuildVerification.dryRunVerified",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "boolean"
+            },
+            "typeClasses": []
+          },
+          "executionMode": {
+            "displayName": "ExecutionMode",
+            "rid": "ri.TawamiBuildVerification.executionMode",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "validationDigest": {
+            "displayName": "ValidationDigest",
+            "rid": "ri.TawamiBuildVerification.validationDigest",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "status": {
+            "displayName": "Status",
+            "rid": "ri.TawamiBuildVerification.status",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "verifiedAt": {
+            "displayName": "VerifiedAt",
+            "rid": "ri.TawamiBuildVerification.verifiedAt",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "timestamp"
+            },
+            "typeClasses": []
+          }
+        },
+        "rid": "ri.TawamiBuildVerification",
+        "aliases": [],
+        "datasources": []
+      },
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "sharedPropertyTypeMapping": {},
+      "linkTypes": []
+    }
+  },
+  "queryTypes": {},
+  "actionTypes": {
+    "register-flexibility-asset": {
+      "rid": "ri.action.register-flexibility-asset",
+      "apiName": "register-flexibility-asset",
+      "displayName": "Register Flexibility Asset",
+      "description": "Register an observation-only flexibility asset under Tawami charter gates G1-G7 (VALIDATE_ONLY -> VALIDATE_AND_EXECUTE).",
+      "parameters": {
+        "assetId": {
+          "displayName": "AssetId",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": []
+        },
+        "aggregateId": {
+          "displayName": "AggregateId",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": []
+        },
+        "name": {
+          "displayName": "Name",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": []
+        },
+        "resourceClass": {
+          "displayName": "ResourceClass",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "type": "oneOf",
+                "options": [
+                  {
+                    "displayName": "battery",
+                    "value": "battery"
+                  },
+                  {
+                    "displayName": "ev-fleet",
+                    "value": "ev-fleet"
+                  },
+                  {
+                    "displayName": "cold-store",
+                    "value": "cold-store"
+                  },
+                  {
+                    "displayName": "datacenter",
+                    "value": "datacenter"
+                  },
+                  {
+                    "displayName": "heat-pump",
+                    "value": "heat-pump"
+                  },
+                  {
+                    "displayName": "industrial-process",
+                    "value": "industrial-process"
+                  }
+                ],
+                "otherValuesAllowed": false
+              }
+            }
+          }
+        },
+        "responseTimeMin": {
+          "displayName": "ResponseTimeMin",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "double"
+          },
+          "typeClasses": []
+        },
+        "durationMin": {
+          "displayName": "DurationMin",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "double"
+          },
+          "typeClasses": []
+        },
+        "shiftableKw": {
+          "displayName": "ShiftableKw",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "double"
+          },
+          "typeClasses": []
+        },
+        "advanceWindowH": {
+          "displayName": "AdvanceWindowH",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "double"
+          },
+          "typeClasses": []
+        },
+        "deferWindowH": {
+          "displayName": "DeferWindowH",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "double"
+          },
+          "typeClasses": []
+        },
+        "availability": {
+          "displayName": "Availability",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "double"
+          },
+          "typeClasses": []
+        },
+        "responsiveness": {
+          "displayName": "Responsiveness",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "double"
+          },
+          "typeClasses": []
+        },
+        "energyCapacityKwh": {
+          "displayName": "EnergyCapacityKwh",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "double"
+          },
+          "typeClasses": []
+        },
+        "shiftability": {
+          "displayName": "Shiftability",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "double"
+          },
+          "typeClasses": []
+        },
+        "flexValue": {
+          "displayName": "FlexValue",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "double"
+          },
+          "typeClasses": []
+        },
+        "tier": {
+          "displayName": "Tier",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "type": "oneOf",
+                "options": [
+                  {
+                    "displayName": "fast-flex",
+                    "value": "fast-flex"
+                  },
+                  {
+                    "displayName": "mid-flex",
+                    "value": "mid-flex"
+                  },
+                  {
+                    "displayName": "slow-flex",
+                    "value": "slow-flex"
+                  }
+                ],
+                "otherValuesAllowed": false
+              }
+            }
+          }
+        },
+        "bestUse": {
+          "displayName": "BestUse",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "type": "oneOf",
+                "options": [
+                  {
+                    "displayName": "peak-shave",
+                    "value": "peak-shave"
+                  },
+                  {
+                    "displayName": "renewable-absorb",
+                    "value": "renewable-absorb"
+                  },
+                  {
+                    "displayName": "compute-routing",
+                    "value": "compute-routing"
+                  },
+                  {
+                    "displayName": "flexibility",
+                    "value": "flexibility"
+                  }
+                ],
+                "otherValuesAllowed": false
+              }
+            }
+          }
+        },
+        "sourcing": {
+          "displayName": "Sourcing",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "type": "oneOf",
+                "options": [
+                  {
+                    "displayName": "representative",
+                    "value": "representative"
+                  },
+                  {
+                    "displayName": "authoritative",
+                    "value": "authoritative"
+                  }
+                ],
+                "otherValuesAllowed": false
+              }
+            }
+          }
+        },
+        "source": {
+          "displayName": "Source",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "displayName": "EgressPermitted",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "boolean"
+          },
+          "typeClasses": []
+        },
+        "dryRunVerified": {
+          "displayName": "DryRunVerified",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "boolean"
+          },
+          "typeClasses": []
+        },
+        "executionMode": {
+          "displayName": "ExecutionMode",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "type": "oneOf",
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false
+              }
+            }
+          }
+        },
+        "validationDigest": {
+          "displayName": "ValidationDigest",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": []
+        },
+        "status": {
+          "displayName": "Status",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "type": "oneOf",
+                "options": [
+                  {
+                    "displayName": "validated",
+                    "value": "validated"
+                  },
+                  {
+                    "displayName": "planned",
+                    "value": "planned"
+                  },
+                  {
+                    "displayName": "verified",
+                    "value": "verified"
+                  },
+                  {
+                    "displayName": "rejected",
+                    "value": "rejected"
+                  }
+                ],
+                "otherValuesAllowed": false
+              }
+            }
+          }
+        },
+        "recordedAt": {
+          "displayName": "RecordedAt",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "timestamp"
+          },
+          "typeClasses": []
+        }
+      },
+      "operations": [
+        {
+          "type": "createObject",
+          "objectTypeApiName": "FlexibilityAsset"
+        }
+      ],
+      "status": "ACTIVE"
+    },
+    "compute-class-aggregate": {
+      "rid": "ri.action.compute-class-aggregate",
+      "apiName": "compute-class-aggregate",
+      "displayName": "Compute Class Aggregate",
+      "description": "Compute aggregate-first resource-class flexibility totals (G2 aggregate-only, zero per-person profiles).",
+      "parameters": {
+        "aggregateId": {
+          "displayName": "AggregateId",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": []
+        },
+        "resourceClass": {
+          "displayName": "ResourceClass",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "type": "oneOf",
+                "options": [
+                  {
+                    "displayName": "battery",
+                    "value": "battery"
+                  },
+                  {
+                    "displayName": "ev-fleet",
+                    "value": "ev-fleet"
+                  },
+                  {
+                    "displayName": "cold-store",
+                    "value": "cold-store"
+                  },
+                  {
+                    "displayName": "datacenter",
+                    "value": "datacenter"
+                  },
+                  {
+                    "displayName": "heat-pump",
+                    "value": "heat-pump"
+                  },
+                  {
+                    "displayName": "industrial-process",
+                    "value": "industrial-process"
+                  }
+                ],
+                "otherValuesAllowed": false
+              }
+            }
+          }
+        },
+        "bestUse": {
+          "displayName": "BestUse",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "type": "oneOf",
+                "options": [
+                  {
+                    "displayName": "peak-shave",
+                    "value": "peak-shave"
+                  },
+                  {
+                    "displayName": "renewable-absorb",
+                    "value": "renewable-absorb"
+                  },
+                  {
+                    "displayName": "compute-routing",
+                    "value": "compute-routing"
+                  },
+                  {
+                    "displayName": "flexibility",
+                    "value": "flexibility"
+                  }
+                ],
+                "otherValuesAllowed": false
+              }
+            }
+          }
+        },
+        "assetCount": {
+          "displayName": "AssetCount",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "integer"
+          },
+          "typeClasses": []
+        },
+        "totalFlexValue": {
+          "displayName": "TotalFlexValue",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "double"
+          },
+          "typeClasses": []
+        },
+        "meanResponsiveness": {
+          "displayName": "MeanResponsiveness",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "double"
+          },
+          "typeClasses": []
+        },
+        "targetAssetCount": {
+          "displayName": "TargetAssetCount",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "integer"
+          },
+          "typeClasses": []
+        },
+        "coverageGap": {
+          "displayName": "CoverageGap",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "integer"
+          },
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "displayName": "EgressPermitted",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "boolean"
+          },
+          "typeClasses": []
+        },
+        "dryRunVerified": {
+          "displayName": "DryRunVerified",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "boolean"
+          },
+          "typeClasses": []
+        },
+        "executionMode": {
+          "displayName": "ExecutionMode",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "type": "oneOf",
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false
+              }
+            }
+          }
+        },
+        "validationDigest": {
+          "displayName": "ValidationDigest",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": []
+        },
+        "status": {
+          "displayName": "Status",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "type": "oneOf",
+                "options": [
+                  {
+                    "displayName": "validated",
+                    "value": "validated"
+                  },
+                  {
+                    "displayName": "planned",
+                    "value": "planned"
+                  },
+                  {
+                    "displayName": "verified",
+                    "value": "verified"
+                  },
+                  {
+                    "displayName": "rejected",
+                    "value": "rejected"
+                  }
+                ],
+                "otherValuesAllowed": false
+              }
+            }
+          }
+        },
+        "computedAt": {
+          "displayName": "ComputedAt",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "timestamp"
+          },
+          "typeClasses": []
+        }
+      },
+      "operations": [
+        {
+          "type": "createObject",
+          "objectTypeApiName": "ResourceClassAggregate"
+        }
+      ],
+      "status": "ACTIVE"
+    },
+    "append-flexibility-tx": {
+      "rid": "ri.action.append-flexibility-tx",
+      "apiName": "append-flexibility-tx",
+      "displayName": "Append Flexibility Tx",
+      "description": "Append a content-addressed SHA-256 chained Kotoba EAVT Datom transaction to the flexibility ledger (G4).",
+      "parameters": {
+        "txId": {
+          "displayName": "TxId",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": []
+        },
+        "assetId": {
+          "displayName": "AssetId",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": []
+        },
+        "asOf": {
+          "displayName": "AsOf",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": []
+        },
+        "prevCid": {
+          "displayName": "PrevCid",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": []
+        },
+        "txCid": {
+          "displayName": "TxCid",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": []
+        },
+        "datomCount": {
+          "displayName": "DatomCount",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "integer"
+          },
+          "typeClasses": []
+        },
+        "datomsJson": {
+          "displayName": "DatomsJson",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": []
+        },
+        "derivedFlag": {
+          "displayName": "DerivedFlag",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "boolean"
+          },
+          "typeClasses": []
+        },
+        "sourcing": {
+          "displayName": "Sourcing",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "type": "oneOf",
+                "options": [
+                  {
+                    "displayName": "representative",
+                    "value": "representative"
+                  },
+                  {
+                    "displayName": "authoritative",
+                    "value": "authoritative"
+                  }
+                ],
+                "otherValuesAllowed": false
+              }
+            }
+          }
+        },
+        "egressPermitted": {
+          "displayName": "EgressPermitted",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "boolean"
+          },
+          "typeClasses": []
+        },
+        "dryRunVerified": {
+          "displayName": "DryRunVerified",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "boolean"
+          },
+          "typeClasses": []
+        },
+        "executionMode": {
+          "displayName": "ExecutionMode",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "type": "oneOf",
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false
+              }
+            }
+          }
+        },
+        "validationDigest": {
+          "displayName": "ValidationDigest",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": []
+        },
+        "status": {
+          "displayName": "Status",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "type": "oneOf",
+                "options": [
+                  {
+                    "displayName": "validated",
+                    "value": "validated"
+                  },
+                  {
+                    "displayName": "planned",
+                    "value": "planned"
+                  },
+                  {
+                    "displayName": "verified",
+                    "value": "verified"
+                  },
+                  {
+                    "displayName": "rejected",
+                    "value": "rejected"
+                  }
+                ],
+                "otherValuesAllowed": false
+              }
+            }
+          }
+        },
+        "appendedAt": {
+          "displayName": "AppendedAt",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "timestamp"
+          },
+          "typeClasses": []
+        }
+      },
+      "operations": [
+        {
+          "type": "createObject",
+          "objectTypeApiName": "FlexibilityLedgerTx"
+        }
+      ],
+      "status": "ACTIVE"
+    },
+    "prepare-mio-flow-claim": {
+      "rid": "ri.action.prepare-mio-flow-claim",
+      "apiName": "prepare-mio-flow-claim",
+      "displayName": "Prepare Mio Flow Claim",
+      "description": "Prepare a non-monetary (cash === 0) moyai reciprocity flow-improvement claim for the mio verification backbone (G5, R1 seam).",
+      "parameters": {
+        "claimId": {
+          "displayName": "ClaimId",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": []
+        },
+        "assetId": {
+          "displayName": "AssetId",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": []
+        },
+        "name": {
+          "displayName": "Name",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": []
+        },
+        "flowClass": {
+          "displayName": "FlowClass",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "type": "oneOf",
+                "options": [
+                  {
+                    "displayName": "peak-shave",
+                    "value": "peak-shave"
+                  },
+                  {
+                    "displayName": "renewable-absorb",
+                    "value": "renewable-absorb"
+                  },
+                  {
+                    "displayName": "compute-routing",
+                    "value": "compute-routing"
+                  },
+                  {
+                    "displayName": "flexibility",
+                    "value": "flexibility"
+                  }
+                ],
+                "otherValuesAllowed": false
+              }
+            }
+          }
+        },
+        "sourceActor": {
+          "displayName": "SourceActor",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": []
+        },
+        "orderDeltaKwh": {
+          "displayName": "OrderDeltaKwh",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "double"
+          },
+          "typeClasses": []
+        },
+        "baselineMethod": {
+          "displayName": "BaselineMethod",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": []
+        },
+        "additionality": {
+          "displayName": "Additionality",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "double"
+          },
+          "typeClasses": []
+        },
+        "measurementSource": {
+          "displayName": "MeasurementSource",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "type": "oneOf",
+                "options": [
+                  {
+                    "displayName": "signed-meter",
+                    "value": "signed-meter"
+                  }
+                ],
+                "otherValuesAllowed": false
+              }
+            }
+          }
+        },
+        "doubleCountKey": {
+          "displayName": "DoubleCountKey",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": []
+        },
+        "leakage": {
+          "displayName": "Leakage",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "double"
+          },
+          "typeClasses": []
+        },
+        "rewardMechanism": {
+          "displayName": "RewardMechanism",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "type": "oneOf",
+                "options": [
+                  {
+                    "displayName": "moyai-reciprocity-credit",
+                    "value": "moyai-reciprocity-credit"
+                  }
+                ],
+                "otherValuesAllowed": false
+              }
+            }
+          }
+        },
+        "cash": {
+          "displayName": "Cash",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "double"
+          },
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "displayName": "EgressPermitted",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "boolean"
+          },
+          "typeClasses": []
+        },
+        "dryRunVerified": {
+          "displayName": "DryRunVerified",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "boolean"
+          },
+          "typeClasses": []
+        },
+        "executionMode": {
+          "displayName": "ExecutionMode",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "type": "oneOf",
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false
+              }
+            }
+          }
+        },
+        "validationDigest": {
+          "displayName": "ValidationDigest",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": []
+        },
+        "status": {
+          "displayName": "Status",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "type": "oneOf",
+                "options": [
+                  {
+                    "displayName": "validated",
+                    "value": "validated"
+                  },
+                  {
+                    "displayName": "planned",
+                    "value": "planned"
+                  },
+                  {
+                    "displayName": "verified",
+                    "value": "verified"
+                  },
+                  {
+                    "displayName": "rejected",
+                    "value": "rejected"
+                  }
+                ],
+                "otherValuesAllowed": false
+              }
+            }
+          }
+        },
+        "preparedAt": {
+          "displayName": "PreparedAt",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "timestamp"
+          },
+          "typeClasses": []
+        }
+      },
+      "operations": [
+        {
+          "type": "createObject",
+          "objectTypeApiName": "MioFlowClaim"
+        }
+      ],
+      "status": "ACTIVE"
+    },
+    "record-tawami-verification": {
+      "rid": "ri.action.record-tawami-verification",
+      "apiName": "record-tawami-verification",
+      "displayName": "Record Tawami Verification",
+      "description": "Record deterministic OSDK SHA-256, vendor pin integrity, zero-.sh/.mjs hygiene, and G7 local-only verification.",
+      "parameters": {
+        "verificationId": {
+          "displayName": "VerificationId",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": []
+        },
+        "packageId": {
+          "displayName": "PackageId",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": []
+        },
+        "version": {
+          "displayName": "Version",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": []
+        },
+        "executionPlane": {
+          "displayName": "ExecutionPlane",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "type": "oneOf",
+                "options": [
+                  {
+                    "displayName": "awai-vm-linux",
+                    "value": "awai-vm-linux"
+                  },
+                  {
+                    "displayName": "local-node24",
+                    "value": "local-node24"
+                  }
+                ],
+                "otherValuesAllowed": false
+              }
+            }
+          }
+        },
+        "sdkSha256": {
+          "displayName": "SdkSha256",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": []
+        },
+        "runtimePinSha256": {
+          "displayName": "RuntimePinSha256",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": []
+        },
+        "consentCssSha256": {
+          "displayName": "ConsentCssSha256",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": []
+        },
+        "cljsTextPinSha256": {
+          "displayName": "CljsTextPinSha256",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": []
+        },
+        "cljkSuitesPassed": {
+          "displayName": "CljkSuitesPassed",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "integer"
+          },
+          "typeClasses": []
+        },
+        "zeroShellAndMjsVerified": {
+          "displayName": "ZeroShellAndMjsVerified",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "boolean"
+          },
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "displayName": "EgressPermitted",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "boolean"
+          },
+          "typeClasses": []
+        },
+        "noServerKeyVerified": {
+          "displayName": "NoServerKeyVerified",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "boolean"
+          },
+          "typeClasses": []
+        },
+        "dryRunVerified": {
+          "displayName": "DryRunVerified",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "boolean"
+          },
+          "typeClasses": []
+        },
+        "executionMode": {
+          "displayName": "ExecutionMode",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "type": "oneOf",
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false
+              }
+            }
+          }
+        },
+        "validationDigest": {
+          "displayName": "ValidationDigest",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": []
+        },
+        "status": {
+          "displayName": "Status",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "type": "oneOf",
+                "options": [
+                  {
+                    "displayName": "validated",
+                    "value": "validated"
+                  },
+                  {
+                    "displayName": "planned",
+                    "value": "planned"
+                  },
+                  {
+                    "displayName": "verified",
+                    "value": "verified"
+                  },
+                  {
+                    "displayName": "rejected",
+                    "value": "rejected"
+                  }
+                ],
+                "otherValuesAllowed": false
+              }
+            }
+          }
+        },
+        "verifiedAt": {
+          "displayName": "VerifiedAt",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "timestamp"
+          },
+          "typeClasses": []
+        }
+      },
+      "operations": [
+        {
+          "type": "createObject",
+          "objectTypeApiName": "TawamiBuildVerification"
+        }
+      ],
+      "status": "ACTIVE"
+    }
+  },
+  "actionTypesFullMetadata": {},
+  "ontology": {
+    "apiName": "app-itonami-tawami",
+    "rid": "ri.ontology.itonami.ontology.app-itonami-tawami",
+    "displayName": "Itonami Tawami Proof-of-Flexibility Ontology",
+    "description": "Palantir Foundry OSDK ontology for cloud-itonami/app-itonami-tawami Proof-of-Flexibility asset mapping, aggregate-first resource classes, content-addressed Kotoba EAVT ledger transactions, non-monetary mio reciprocity claims, and G1-G7 fail-closed governance."
+  },
+  "valueTypes": {}
+}
