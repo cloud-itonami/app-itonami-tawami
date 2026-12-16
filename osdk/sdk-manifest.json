@@ -1,75 +1,89 @@
 {
-  "ontologyRid": "ri.ontology.itonami.ontology.app-itonami-tawami",
-  "ontologyApiName": "app-itonami-tawami",
-  "sdkSha256": "de7328959c047bf47f6af25e81b8c73826dd2a414bbf04d530562c6f7e805f67",
-  "fileCount": 17,
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-tawami-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiTawami",
+  "ontologySha256": "636fba2d9925f6801f07ae257c1b09caa10b304fae74d28e21be14cbb8c20271",
+  "ontologyMetadataSha256": "3fa944366f8e1584a5ff78f0b0aee5b2d0d68546c06f6b6a0f2831b419ea8658",
+  "sdkTreeSha256": "e78e5677740442177a58e8fcdd661391cc3043614240531be3964d6a1c7296e9",
+  "fileCount": 20,
   "files": [
     {
-      "path": "OntologyMetadata.ts",
-      "sha256": "8413432360ca06f790cee35edba3c0eb81288e46db37b5f24958e0c8bd2ec6b0"
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "d73fa87f796a135db44bd4eb2ba91b80c6c61f91eb410a2833d592461df77a0e"
     },
     {
-      "path": "index.ts",
-      "sha256": "f15170344843a1ac83e37a29b3badbccb83412f26737f57ff8c61bca0e84b3c4"
+      "path": "sdk/index.ts",
+      "sha256": "3c1c3b5b53349fc8be57dbd69ba50afa9788b41031f7e637cfa5c9a661aee167"
     },
     {
-      "path": "ontology/actions.ts",
+      "path": "sdk/ontology/actions.ts",
       "sha256": "29d33393db57caf9eb369f1b7eb81b681cbbdb76926a5fd1a35c51f9764af7c0"
     },
     {
-      "path": "ontology/actions/appendFlexibilityTx.ts",
-      "sha256": "27c5e1a67e623869153a12071ae6f4772ccdacd468be2394ee95122e79fcfa8c"
+      "path": "sdk/ontology/actions/appendFlexibilityTx.ts",
+      "sha256": "f45287a9597f991c94fef26ad8d7a887a7ed28a9a410d8ea73c9b4f811613615"
     },
     {
-      "path": "ontology/actions/computeClassAggregate.ts",
-      "sha256": "20e45b7a49c8c0a0b0b6b5c722b7cc27227252dc8208b69a89022bda3632549c"
+      "path": "sdk/ontology/actions/computeClassAggregate.ts",
+      "sha256": "04a8f906cc3a3bd24ea04ff4036a9a8f388378256b485eaaf6660c3762470724"
     },
     {
-      "path": "ontology/actions/prepareMioFlowClaim.ts",
-      "sha256": "1b917ed70ee907258d26ac72ac9ec9d8b1373a3c962383283d8f63cc7b842c7e"
+      "path": "sdk/ontology/actions/prepareMioFlowClaim.ts",
+      "sha256": "6164dd08e2839db5f466e7a626e6b8c77f0cdd1a00c3a1728b6f0d88ec8951aa"
     },
     {
-      "path": "ontology/actions/recordTawamiVerification.ts",
-      "sha256": "e1b0505d6f5e7b80cde4cc8f8e724b0977902259acac202cc30be09a20b4d970"
+      "path": "sdk/ontology/actions/recordTawamiVerification.ts",
+      "sha256": "f8d1f9d9fbc9773cc2701f0aee58a2886d38de343f4c701a43e2ffabad07e75f"
     },
     {
-      "path": "ontology/actions/registerFlexibilityAsset.ts",
-      "sha256": "d18434d1363d37e53a51bb314999dad3bb11fb33dcaf7c9e878513f2f1dedd36"
+      "path": "sdk/ontology/actions/registerFlexibilityAsset.ts",
+      "sha256": "bf486f34cd6667b461bb3e5fab9b1844857bb62295b15391fe3c94a77f781f33"
     },
     {
-      "path": "ontology/agents.ts",
+      "path": "sdk/ontology/agents.ts",
       "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
     },
     {
-      "path": "ontology/interfaces.ts",
-      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
     },
     {
-      "path": "ontology/objects.ts",
-      "sha256": "e796e99e79bdd39b54b4b5d99e16714633f14e09206469d19b18f7cd23d8347a"
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "ac53fde8353c9801d02af7d3d3bfeb11ad11ae20d715e847a3bde7fb8a24ea8b"
     },
     {
-      "path": "ontology/objects/FlexibilityAsset.ts",
-      "sha256": "1c784564e495a8eed6b2bd52a7d82401bbf72cfb45b2b2eea5b527c6dfb740f3"
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "02bd348e85d3ad935b70b988a9ea921b27a98b1ae3e9932403f43ddfcf63985a"
     },
     {
-      "path": "ontology/objects/FlexibilityLedgerTx.ts",
-      "sha256": "b40c866b39ce7bf16a03e459dfc2fa578ac2eb0de5c0ae3b2e81b5a8c7856b0a"
+      "path": "sdk/ontology/objects/FlexibilityAsset.ts",
+      "sha256": "06aa7c6e49b9b4f9470c416896cd79a44c228b0cc98a0f5f0e940e9349d85d97"
     },
     {
-      "path": "ontology/objects/MioFlowClaim.ts",
-      "sha256": "341673dcfaf9a944aa17fb10812c7068000b4c76ffe9eca60566c56edc349905"
+      "path": "sdk/ontology/objects/FlexibilityLedgerTx.ts",
+      "sha256": "a0ed85de2494b9853ab8c047fedb5c36f7469e28b0a443b293f891248f161d50"
     },
     {
-      "path": "ontology/objects/ResourceClassAggregate.ts",
-      "sha256": "ff7da9a1fe20196d8a764ccc091a557b8de3e9099ece878bb08b8c54c0f7e4a4"
+      "path": "sdk/ontology/objects/MioFlowClaim.ts",
+      "sha256": "dae45353675f47fdb383b71a4cacfa949b0b4b58537315d1fd9c259090c58318"
     },
     {
-      "path": "ontology/objects/TawamiBuildVerification.ts",
-      "sha256": "64cebbef532cb392793d80772aa7b9653e6d2b4a582014bc733bbcbbc1769e05"
+      "path": "sdk/ontology/objects/RepositoryAnchor.ts",
+      "sha256": "ae5b14e950e4fecd4df275f4a0cd0909eeac721f262f458393b98f26f14aa276"
     },
     {
-      "path": "ontology/queries.ts",
+      "path": "sdk/ontology/objects/ResourceClassAggregate.ts",
+      "sha256": "f2cfdbe501cbe5c30d04e6ef1c1dee6bdafc3a1efa2854a66a71c904c0be6ce3"
+    },
+    {
+      "path": "sdk/ontology/objects/SekaiShushuDomain.ts",
+      "sha256": "6f75040ac005fedfcd963a465413e10f103886e0905c54befc3cc53a8ff1dd14"
+    },
+    {
+      "path": "sdk/ontology/objects/TawamiBuildVerification.ts",
+      "sha256": "d871f78c84d2e935c4dc42d24c3625f029d8caaf201d69ddcca6a4321c8c79d8"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
       "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
     }
   ]

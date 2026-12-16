@@ -2,6 +2,7 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { FlexibilityAsset } from './FlexibilityAsset.js';
+import type { TawamiBuildVerification } from './TawamiBuildVerification.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -19,21 +20,25 @@ export namespace ResourceClassAggregate {
   export type PropertyKeys =
     | 'aggregateId'
     | 'assetCount'
-    | 'bestUse'
-    | 'computedAt'
-    | 'coverageGap'
-    | 'dryRunVerified'
+    | 'assetId'
+    | 'avgFlexValue'
+    | 'canonicalTargetId'
+    | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
-    | 'meanResponsiveness'
+    | 'fastFlexCount'
+    | 'governanceStatus'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'resourceClass'
-    | 'status'
-    | 'targetAssetCount'
-    | 'totalFlexValue'
+    | 'totalCapacityKwh'
+    | 'totalShiftableKw'
+    | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly assets: FlexibilityAsset.ObjectSet;
+    readonly aggregate: $SingleLinkAccessor<FlexibilityAsset>;
+    readonly buildVerifications: TawamiBuildVerification.ObjectSet;
   }
 
   export interface Props {
@@ -52,27 +57,27 @@ export namespace ResourceClassAggregate {
     /**
      *   property status: active
      *
-     *   display name: 'BestUse'
+     *   display name: 'AssetId'
      */
-    readonly bestUse: $PropType['string'] | undefined;
+    readonly assetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ComputedAt'
+     *   display name: 'AvgFlexValue'
      */
-    readonly computedAt: $PropType['timestamp'] | undefined;
+    readonly avgFlexValue: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'CoverageGap'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly coverageGap: $PropType['integer'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'DryRunVerified'
+     *   display name: 'CreatedAt'
      */
-    readonly dryRunVerified: $PropType['boolean'] | undefined;
+    readonly createdAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -88,9 +93,27 @@ export namespace ResourceClassAggregate {
     /**
      *   property status: active
      *
-     *   display name: 'MeanResponsiveness'
+     *   display name: 'FastFlexCount'
      */
-    readonly meanResponsiveness: $PropType['double'] | undefined;
+    readonly fastFlexCount: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'GovernanceStatus'
+     */
+    readonly governanceStatus: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -100,21 +123,21 @@ export namespace ResourceClassAggregate {
     /**
      *   property status: active
      *
-     *   display name: 'Status'
+     *   display name: 'TotalCapacityKwh'
      */
-    readonly status: $PropType['string'] | undefined;
+    readonly totalCapacityKwh: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TargetAssetCount'
+     *   display name: 'TotalShiftableKw'
      */
-    readonly targetAssetCount: $PropType['integer'] | undefined;
+    readonly totalShiftableKw: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TotalFlexValue'
+     *   display name: 'UpdatedAt'
      */
-    readonly totalFlexValue: $PropType['double'] | undefined;
+    readonly updatedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -151,7 +174,7 @@ export interface ResourceClassAggregate extends $ObjectTypeDefinition {
     strictProps: ResourceClassAggregate.StrictProps;
     requiredProps: 'aggregateId';
     apiName: 'ResourceClassAggregate';
-    description: undefined;
+    description: 'An aggregate view of all flexibility assets within a single resource class, computing class-level metrics and tier distributions.';
     displayName: 'Resource Class Aggregate';
     icon: {
       type: 'blueprint';
@@ -159,10 +182,15 @@ export interface ResourceClassAggregate extends $ObjectTypeDefinition {
       name: 'cube';
     };
     implements: [];
-    interfaceMap: {};
-    inverseInterfaceMap: {};
+    interfaceMap: {
+      'gov.DomainGovernedArtifact': {};
+    };
+    inverseInterfaceMap: {
+      'gov.DomainGovernedArtifact': {};
+    };
     links: {
-      assets: $ObjectMetadata.Link<FlexibilityAsset, true>;
+      aggregate: $ObjectMetadata.Link<FlexibilityAsset, false>;
+      buildVerifications: $ObjectMetadata.Link<TawamiBuildVerification, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'aggregateId';
@@ -183,27 +211,27 @@ export interface ResourceClassAggregate extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'BestUse'
+       *   display name: 'AssetId'
        */
-      bestUse: $PropertyDef<'string', 'nullable', 'single'>;
+      assetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ComputedAt'
+       *   display name: 'AvgFlexValue'
        */
-      computedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      avgFlexValue: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'CoverageGap'
+       *   display name: 'CanonicalTargetId'
        */
-      coverageGap: $PropertyDef<'integer', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'DryRunVerified'
+       *   display name: 'CreatedAt'
        */
-      dryRunVerified: $PropertyDef<'boolean', 'nullable', 'single'>;
+      createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -219,9 +247,27 @@ export interface ResourceClassAggregate extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'MeanResponsiveness'
+       *   display name: 'FastFlexCount'
        */
-      meanResponsiveness: $PropertyDef<'double', 'nullable', 'single'>;
+      fastFlexCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'GovernanceStatus'
+       */
+      governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -231,21 +277,21 @@ export interface ResourceClassAggregate extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'Status'
+       *   display name: 'TotalCapacityKwh'
        */
-      status: $PropertyDef<'string', 'nullable', 'single'>;
+      totalCapacityKwh: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TargetAssetCount'
+       *   display name: 'TotalShiftableKw'
        */
-      targetAssetCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      totalShiftableKw: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TotalFlexValue'
+       *   display name: 'UpdatedAt'
        */
-      totalFlexValue: $PropertyDef<'double', 'nullable', 'single'>;
+      updatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -255,7 +301,7 @@ export interface ResourceClassAggregate extends $ObjectTypeDefinition {
     };
     rid: 'ri.ResourceClassAggregate';
     status: 'ACTIVE';
-    titleProperty: 'resourceClass';
+    titleProperty: 'aggregateId';
     type: 'object';
     visibility: undefined;
   };

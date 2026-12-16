@@ -11,26 +11,26 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace prepareMioFlowClaim {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    additionality: {
-      displayName: 'Additionality';
-      multiplicity: false;
-      nullable: false;
-      type: 'double';
-    };
     assetId: {
       displayName: 'AssetId';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    baselineMethod: {
-      displayName: 'BaselineMethod';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
-    cash: {
-      displayName: 'Cash';
+    claimedAt: {
+      displayName: 'ClaimedAt';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
+    };
+    claimedKwh: {
+      displayName: 'ClaimedKwh';
       multiplicity: false;
       nullable: false;
       type: 'double';
@@ -41,17 +41,11 @@ export namespace prepareMioFlowClaim {
       nullable: false;
       type: 'string';
     };
-    doubleCountKey: {
-      displayName: 'DoubleCountKey';
+    createdAt: {
+      displayName: 'CreatedAt';
       multiplicity: false;
       nullable: false;
-      type: 'string';
-    };
-    dryRunVerified: {
-      displayName: 'DryRunVerified';
-      multiplicity: false;
-      nullable: false;
-      type: 'boolean';
+      type: 'timestamp';
     };
     egressPermitted: {
       displayName: 'EgressPermitted';
@@ -71,53 +65,35 @@ export namespace prepareMioFlowClaim {
       nullable: false;
       type: 'string';
     };
-    leakage: {
-      displayName: 'Leakage';
-      multiplicity: false;
-      nullable: false;
-      type: 'double';
-    };
-    measurementSource: {
-      displayName: 'MeasurementSource';
+    governanceStatus: {
+      displayName: 'GovernanceStatus';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    name: {
-      displayName: 'Name';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
-    orderDeltaKwh: {
-      displayName: 'OrderDeltaKwh';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
-      nullable: false;
-      type: 'double';
-    };
-    preparedAt: {
-      displayName: 'PreparedAt';
-      multiplicity: false;
-      nullable: false;
-      type: 'timestamp';
+      nullable: true;
+      type: 'string';
     };
     rewardMechanism: {
       displayName: 'RewardMechanism';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
-    sourceActor: {
-      displayName: 'SourceActor';
+    updatedAt: {
+      displayName: 'UpdatedAt';
       multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    status: {
-      displayName: 'Status';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
+      nullable: true;
+      type: 'timestamp';
     };
     validationDigest: {
       displayName: 'ValidationDigest';
@@ -125,25 +101,29 @@ export namespace prepareMioFlowClaim {
       nullable: false;
       type: 'string';
     };
+    verificationStatus: {
+      displayName: 'VerificationStatus';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
   };
 
   /**
-   * Prepare a non-monetary (cash === 0) moyai reciprocity flow-improvement claim for the mio verification backbone (G5, R1 seam).
+   * Prepare a new mio flow-improvement claim (R1) for a flexibility asset that has been used, linking it to the mio verification backbone.
    */
   export interface Params {
-    readonly additionality: ActionParam.PrimitiveType<'double'>;
-
     readonly assetId: ActionParam.PrimitiveType<'string'>;
 
-    readonly baselineMethod: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly cash: ActionParam.PrimitiveType<'double'>;
+    readonly claimedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly claimedKwh: ActionParam.PrimitiveType<'double'>;
 
     readonly claimId: ActionParam.PrimitiveType<'string'>;
 
-    readonly doubleCountKey: ActionParam.PrimitiveType<'string'>;
-
-    readonly dryRunVerified: ActionParam.PrimitiveType<'boolean'>;
+    readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -151,29 +131,25 @@ export namespace prepareMioFlowClaim {
 
     readonly flowClass: ActionParam.PrimitiveType<'string'>;
 
-    readonly leakage: ActionParam.PrimitiveType<'double'>;
+    readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly measurementSource: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly name: ActionParam.PrimitiveType<'string'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly orderDeltaKwh: ActionParam.PrimitiveType<'double'>;
+    readonly rewardMechanism?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly preparedAt: ActionParam.PrimitiveType<'timestamp'>;
-
-    readonly rewardMechanism: ActionParam.PrimitiveType<'string'>;
-
-    readonly sourceActor: ActionParam.PrimitiveType<'string'>;
-
-    readonly status: ActionParam.PrimitiveType<'string'>;
+    readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
+
+    readonly verificationStatus?: ActionParam.PrimitiveType<'string'> | null;
   }
 
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Prepare a non-monetary (cash === 0) moyai reciprocity flow-improvement claim for the mio verification backbone (G5, R1 seam).
+     * Prepare a new mio flow-improvement claim (R1) for a flexibility asset that has been used, linking it to the mio verification backbone.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: prepareMioFlowClaim.Params,
@@ -188,31 +164,33 @@ export namespace prepareMioFlowClaim {
 }
 
 /**
- * Prepare a non-monetary (cash === 0) moyai reciprocity flow-improvement claim for the mio verification backbone (G5, R1 seam).
- * @param {ActionParam.PrimitiveType<"double">} additionality
+ * Prepare a new mio flow-improvement claim (R1) for a flexibility asset that has been used, linking it to the mio verification backbone.
+ *
+ * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
+ * can change the behavior of the applied action. If prefills are configured, null prevents them
+ * from being applied. If a parameter modifies an object's property, null will clear the data from
+ * the object, whereas undefined would not modify that property._
  * @param {ActionParam.PrimitiveType<"string">} assetId
- * @param {ActionParam.PrimitiveType<"string">} baselineMethod
- * @param {ActionParam.PrimitiveType<"double">} cash
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [claimedAt]
+ * @param {ActionParam.PrimitiveType<"double">} claimedKwh
  * @param {ActionParam.PrimitiveType<"string">} claimId
- * @param {ActionParam.PrimitiveType<"string">} doubleCountKey
- * @param {ActionParam.PrimitiveType<"boolean">} dryRunVerified
+ * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} flowClass
- * @param {ActionParam.PrimitiveType<"double">} leakage
- * @param {ActionParam.PrimitiveType<"string">} measurementSource
- * @param {ActionParam.PrimitiveType<"string">} name
- * @param {ActionParam.PrimitiveType<"double">} orderDeltaKwh
- * @param {ActionParam.PrimitiveType<"timestamp">} preparedAt
- * @param {ActionParam.PrimitiveType<"string">} rewardMechanism
- * @param {ActionParam.PrimitiveType<"string">} sourceActor
- * @param {ActionParam.PrimitiveType<"string">} status
+ * @param {ActionParam.PrimitiveType<"string">} governanceStatus
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} [rewardMechanism]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
+ * @param {ActionParam.PrimitiveType<"string">} [verificationStatus]
  */
 export interface prepareMioFlowClaim extends ActionDefinition<prepareMioFlowClaim.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'prepareMioFlowClaim';
-    description: 'Prepare a non-monetary (cash === 0) moyai reciprocity flow-improvement claim for the mio verification backbone (G5, R1 seam).';
+    description: 'Prepare a new mio flow-improvement claim (R1) for a flexibility asset that has been used, linking it to the mio verification backbone.';
     displayName: 'Prepare Mio Flow Claim';
     modifiedEntities: {
       MioFlowClaim: {

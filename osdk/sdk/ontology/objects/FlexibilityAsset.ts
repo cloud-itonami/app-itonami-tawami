@@ -4,6 +4,8 @@ import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { ResourceClassAggregate } from './ResourceClassAggregate.js';
 import type { FlexibilityLedgerTx } from './FlexibilityLedgerTx.js';
 import type { MioFlowClaim } from './MioFlowClaim.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -19,44 +21,32 @@ import type {
 
 export namespace FlexibilityAsset {
   export type PropertyKeys =
-    | 'advanceWindowH'
     | 'aggregateId'
     | 'assetId'
-    | 'availability'
-    | 'bestUse'
-    | 'deferWindowH'
-    | 'dryRunVerified'
+    | 'canonicalTargetId'
+    | 'createdAt'
     | 'durationMin'
     | 'egressPermitted'
-    | 'energyCapacityKwh'
     | 'executionMode'
-    | 'flexValue'
+    | 'governanceStatus'
     | 'name'
-    | 'recordedAt'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'resourceClass'
     | 'responseTimeMin'
-    | 'responsiveness'
-    | 'shiftability'
     | 'shiftableKw'
-    | 'source'
-    | 'sourcing'
-    | 'status'
-    | 'tier'
+    | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly classAggregate: $SingleLinkAccessor<ResourceClassAggregate>;
-    readonly ledgerTxs: FlexibilityLedgerTx.ObjectSet;
-    readonly mioClaims: MioFlowClaim.ObjectSet;
+    readonly assets: ResourceClassAggregate.ObjectSet;
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
+    readonly flowClaims: MioFlowClaim.ObjectSet;
+    readonly ledgerTransactions: FlexibilityLedgerTx.ObjectSet;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
   }
 
   export interface Props {
-    /**
-     *   property status: active
-     *
-     *   display name: 'AdvanceWindowH'
-     */
-    readonly advanceWindowH: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -72,27 +62,15 @@ export namespace FlexibilityAsset {
     /**
      *   property status: active
      *
-     *   display name: 'Availability'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly availability: $PropType['double'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'BestUse'
+     *   display name: 'CreatedAt'
      */
-    readonly bestUse: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'DeferWindowH'
-     */
-    readonly deferWindowH: $PropType['double'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'DryRunVerified'
-     */
-    readonly dryRunVerified: $PropType['boolean'] | undefined;
+    readonly createdAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -108,21 +86,15 @@ export namespace FlexibilityAsset {
     /**
      *   property status: active
      *
-     *   display name: 'EnergyCapacityKwh'
-     */
-    readonly energyCapacityKwh: $PropType['double'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'FlexValue'
+     *   display name: 'GovernanceStatus'
      */
-    readonly flexValue: $PropType['double'] | undefined;
+    readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -132,9 +104,15 @@ export namespace FlexibilityAsset {
     /**
      *   property status: active
      *
-     *   display name: 'RecordedAt'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly recordedAt: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -150,45 +128,15 @@ export namespace FlexibilityAsset {
     /**
      *   property status: active
      *
-     *   display name: 'Responsiveness'
-     */
-    readonly responsiveness: $PropType['double'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'Shiftability'
-     */
-    readonly shiftability: $PropType['double'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'ShiftableKw'
      */
     readonly shiftableKw: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Source'
+     *   display name: 'UpdatedAt'
      */
-    readonly source: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'Sourcing'
-     */
-    readonly sourcing: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'Status'
-     */
-    readonly status: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'Tier'
-     */
-    readonly tier: $PropType['string'] | undefined;
+    readonly updatedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -225,7 +173,7 @@ export interface FlexibilityAsset extends $ObjectTypeDefinition {
     strictProps: FlexibilityAsset.StrictProps;
     requiredProps: 'assetId';
     apiName: 'FlexibilityAsset';
-    description: undefined;
+    description: 'A shiftable energy resource (battery, heat-pump, EV, cold-store, datacenter, industrial) scored for its ability to bend future energy flow in time.';
     displayName: 'Flexibility Asset';
     icon: {
       type: 'blueprint';
@@ -233,23 +181,23 @@ export interface FlexibilityAsset extends $ObjectTypeDefinition {
       name: 'cube';
     };
     implements: [];
-    interfaceMap: {};
-    inverseInterfaceMap: {};
+    interfaceMap: {
+      'gov.DomainGovernedArtifact': {};
+    };
+    inverseInterfaceMap: {
+      'gov.DomainGovernedArtifact': {};
+    };
     links: {
-      classAggregate: $ObjectMetadata.Link<ResourceClassAggregate, false>;
-      ledgerTxs: $ObjectMetadata.Link<FlexibilityLedgerTx, true>;
-      mioClaims: $ObjectMetadata.Link<MioFlowClaim, true>;
+      assets: $ObjectMetadata.Link<ResourceClassAggregate, true>;
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
+      flowClaims: $ObjectMetadata.Link<MioFlowClaim, true>;
+      ledgerTransactions: $ObjectMetadata.Link<FlexibilityLedgerTx, true>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'assetId';
     primaryKeyType: 'string';
     properties: {
-      /**
-       *   property status: active
-       *
-       *   display name: 'AdvanceWindowH'
-       */
-      advanceWindowH: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -265,27 +213,15 @@ export interface FlexibilityAsset extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'Availability'
+       *   display name: 'CanonicalTargetId'
        */
-      availability: $PropertyDef<'double', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'BestUse'
+       *   display name: 'CreatedAt'
        */
-      bestUse: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'DeferWindowH'
-       */
-      deferWindowH: $PropertyDef<'double', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'DryRunVerified'
-       */
-      dryRunVerified: $PropertyDef<'boolean', 'nullable', 'single'>;
+      createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -301,21 +237,15 @@ export interface FlexibilityAsset extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EnergyCapacityKwh'
-       */
-      energyCapacityKwh: $PropertyDef<'double', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'FlexValue'
+       *   display name: 'GovernanceStatus'
        */
-      flexValue: $PropertyDef<'double', 'nullable', 'single'>;
+      governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -325,9 +255,15 @@ export interface FlexibilityAsset extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'RecordedAt'
+       *   display name: 'OntologyVerificationState'
        */
-      recordedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -343,45 +279,15 @@ export interface FlexibilityAsset extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'Responsiveness'
-       */
-      responsiveness: $PropertyDef<'double', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'Shiftability'
-       */
-      shiftability: $PropertyDef<'double', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ShiftableKw'
        */
       shiftableKw: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Source'
+       *   display name: 'UpdatedAt'
        */
-      source: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'Sourcing'
-       */
-      sourcing: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'Status'
-       */
-      status: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'Tier'
-       */
-      tier: $PropertyDef<'string', 'nullable', 'single'>;
+      updatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -391,7 +297,7 @@ export interface FlexibilityAsset extends $ObjectTypeDefinition {
     };
     rid: 'ri.FlexibilityAsset';
     status: 'ACTIVE';
-    titleProperty: 'name';
+    titleProperty: 'assetId';
     type: 'object';
     visibility: undefined;
   };

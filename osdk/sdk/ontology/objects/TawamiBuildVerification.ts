@@ -1,6 +1,8 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
+import type { ResourceClassAggregate } from './ResourceClassAggregate.js';
+import type { MioFlowClaim } from './MioFlowClaim.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,51 +18,67 @@ import type {
 
 export namespace TawamiBuildVerification {
   export type PropertyKeys =
-    | 'cljkSuitesPassed'
-    | 'cljsTextPinSha256'
-    | 'consentCssSha256'
-    | 'dryRunVerified'
+    | 'aggregateId'
+    | 'allGatesPassed'
+    | 'buildDigest'
+    | 'canonicalTargetId'
+    | 'claimId'
+    | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
-    | 'executionPlane'
-    | 'noServerKeyVerified'
-    | 'packageId'
-    | 'runtimePinSha256'
-    | 'sdkSha256'
-    | 'status'
+    | 'gateResults'
+    | 'governanceStatus'
+    | 'ontologyValid'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'sdkGenerated'
+    | 'updatedAt'
     | 'validationDigest'
     | 'verificationId'
-    | 'verifiedAt'
-    | 'version'
-    | 'zeroShellAndMjsVerified';
+    | 'verifiedAt';
 
-  export type Links = {};
+  export interface Links {
+    readonly aggregate: $SingleLinkAccessor<ResourceClassAggregate>;
+    readonly flowClaim: $SingleLinkAccessor<MioFlowClaim>;
+  }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CljkSuitesPassed'
+     *   display name: 'AggregateId'
      */
-    readonly cljkSuitesPassed: $PropType['integer'] | undefined;
+    readonly aggregateId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'CljsTextPinSha256'
+     *   display name: 'AllGatesPassed'
      */
-    readonly cljsTextPinSha256: $PropType['string'] | undefined;
+    readonly allGatesPassed: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ConsentCssSha256'
+     *   display name: 'BuildDigest'
      */
-    readonly consentCssSha256: $PropType['string'] | undefined;
+    readonly buildDigest: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'DryRunVerified'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly dryRunVerified: $PropType['boolean'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ClaimId'
+     */
+    readonly claimId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CreatedAt'
+     */
+    readonly createdAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -76,39 +94,45 @@ export namespace TawamiBuildVerification {
     /**
      *   property status: active
      *
-     *   display name: 'ExecutionPlane'
+     *   display name: 'GateResults'
      */
-    readonly executionPlane: $PropType['string'] | undefined;
+    readonly gateResults: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'NoServerKeyVerified'
+     *   display name: 'GovernanceStatus'
      */
-    readonly noServerKeyVerified: $PropType['boolean'] | undefined;
+    readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PackageId'
+     *   display name: 'OntologyValid'
      */
-    readonly packageId: $PropType['string'] | undefined;
+    readonly ontologyValid: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RuntimePinSha256'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly runtimePinSha256: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SdkSha256'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly sdkSha256: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Status'
+     *   display name: 'SdkGenerated'
      */
-    readonly status: $PropType['string'] | undefined;
+    readonly sdkGenerated: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'UpdatedAt'
+     */
+    readonly updatedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -127,18 +151,6 @@ export namespace TawamiBuildVerification {
      *   display name: 'VerifiedAt'
      */
     readonly verifiedAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'Version'
-     */
-    readonly version: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'ZeroShellAndMjsVerified'
-     */
-    readonly zeroShellAndMjsVerified: $PropType['boolean'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -169,7 +181,7 @@ export interface TawamiBuildVerification extends $ObjectTypeDefinition {
     strictProps: TawamiBuildVerification.StrictProps;
     requiredProps: 'verificationId';
     apiName: 'TawamiBuildVerification';
-    description: undefined;
+    description: 'A verification record confirming that a tawami build artifact passes all gates and ontology checks.';
     displayName: 'Tawami Build Verification';
     icon: {
       type: 'blueprint';
@@ -177,9 +189,16 @@ export interface TawamiBuildVerification extends $ObjectTypeDefinition {
       name: 'cube';
     };
     implements: [];
-    interfaceMap: {};
-    inverseInterfaceMap: {};
-    links: {};
+    interfaceMap: {
+      'gov.DomainGovernedArtifact': {};
+    };
+    inverseInterfaceMap: {
+      'gov.DomainGovernedArtifact': {};
+    };
+    links: {
+      aggregate: $ObjectMetadata.Link<ResourceClassAggregate, false>;
+      flowClaim: $ObjectMetadata.Link<MioFlowClaim, false>;
+    };
     pluralDisplayName: '';
     primaryKeyApiName: 'verificationId';
     primaryKeyType: 'string';
@@ -187,27 +206,39 @@ export interface TawamiBuildVerification extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CljkSuitesPassed'
+       *   display name: 'AggregateId'
        */
-      cljkSuitesPassed: $PropertyDef<'integer', 'nullable', 'single'>;
+      aggregateId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'CljsTextPinSha256'
+       *   display name: 'AllGatesPassed'
        */
-      cljsTextPinSha256: $PropertyDef<'string', 'nullable', 'single'>;
+      allGatesPassed: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ConsentCssSha256'
+       *   display name: 'BuildDigest'
        */
-      consentCssSha256: $PropertyDef<'string', 'nullable', 'single'>;
+      buildDigest: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'DryRunVerified'
+       *   display name: 'CanonicalTargetId'
        */
-      dryRunVerified: $PropertyDef<'boolean', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ClaimId'
+       */
+      claimId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CreatedAt'
+       */
+      createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -223,39 +254,45 @@ export interface TawamiBuildVerification extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ExecutionPlane'
+       *   display name: 'GateResults'
        */
-      executionPlane: $PropertyDef<'string', 'nullable', 'single'>;
+      gateResults: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'NoServerKeyVerified'
+       *   display name: 'GovernanceStatus'
        */
-      noServerKeyVerified: $PropertyDef<'boolean', 'nullable', 'single'>;
+      governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PackageId'
+       *   display name: 'OntologyValid'
        */
-      packageId: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyValid: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RuntimePinSha256'
+       *   display name: 'OntologyVerificationState'
        */
-      runtimePinSha256: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SdkSha256'
+       *   display name: 'RepositoryAnchorId'
        */
-      sdkSha256: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Status'
+       *   display name: 'SdkGenerated'
        */
-      status: $PropertyDef<'string', 'nullable', 'single'>;
+      sdkGenerated: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'UpdatedAt'
+       */
+      updatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -274,22 +311,10 @@ export interface TawamiBuildVerification extends $ObjectTypeDefinition {
        *   display name: 'VerifiedAt'
        */
       verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'Version'
-       */
-      version: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'ZeroShellAndMjsVerified'
-       */
-      zeroShellAndMjsVerified: $PropertyDef<'boolean', 'nullable', 'single'>;
     };
     rid: 'ri.TawamiBuildVerification';
     status: 'ACTIVE';
-    titleProperty: 'packageId';
+    titleProperty: 'verificationId';
     type: 'object';
     visibility: undefined;
   };
