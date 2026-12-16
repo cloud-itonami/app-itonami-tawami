@@ -1,15 +1,13 @@
-import { defineCreateObjectAction, defineLink, defineObject } from "@osdk/maker";
 import {
-  BEST_USE_CLASSES,
-  EXECUTION_MODES,
-  EXECUTION_PLANES,
-  FLEX_TIERS,
-  MEASUREMENT_SOURCES,
-  OPERATION_STATUSES,
-  RESOURCE_CLASSES,
-  REWARD_MECHANISMS,
-  SOURCING_MODES,
-} from "./constants.mts";
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
+  defineCreateObjectAction,
+  defineLink,
+  defineObject,
+  importOntologyEntity,
+  importSharedPropertyType,
+} from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
 const int = () => ({ type: "integer" as const });
@@ -25,14 +23,115 @@ const oneOf = (values: readonly string[]) => ({
   })),
 });
 
-// ── ObjectTypes (5) ──────────────────────────────────────────────────────────
+const reqStr = () => ({ customParameterType: "string" as const, required: true });
+const reqInt = () => ({ customParameterType: "integer" as const, required: true });
+const reqDbl = () => ({ customParameterType: "double" as const, required: true });
+const reqBool = () => ({ customParameterType: "boolean" as const, required: true });
+const reqTs = () => ({ customParameterType: "timestamp" as const, required: true });
+const reqChoice = (values: readonly string[]) => ({
+  customParameterType: "string" as const,
+  required: true,
+  allowedValues: oneOf(values),
+});
 
-export const flexibilityAsset = defineObject({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
+  apiName: "validationDigest",
+  packageName: "gov",
+  typeHint: "string",
+});
+export const sptExecutionMode = importSharedPropertyType({
+  apiName: "executionMode",
+  packageName: "gov",
+  typeHint: "string",
+});
+export const sptEgressPermitted = importSharedPropertyType({
+  apiName: "egressPermitted",
+  packageName: "gov",
+  typeHint: "boolean",
+});
+export const sptGovernanceStatus = importSharedPropertyType({
+  apiName: "governanceStatus",
+  packageName: "gov",
+  typeHint: "string",
+});
+
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
+  },
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.SekaiShushuDomain",
+  displayName: "Sekai Shushu Domain",
+  pluralDisplayName: "Sekai Shushu Domains",
+  primaryKeyPropertyApiName: "domainId",
+  titlePropertyApiName: "domainId",
+  properties: [
+    { apiName: "domainId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+const interfaceMapping = [
+  {
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
+    propertyMapping: [
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
+    ],
+  },
+];
+
+export const objFlexibilityAsset = defineObject({
   apiName: "FlexibilityAsset",
   displayName: "Flexibility Asset",
   pluralDisplayName: "Flexibility Assets",
+  description: "A shiftable energy resource (battery, heat-pump, EV, cold-store, datacenter, industrial) scored for its ability to bend future energy flow in time.",
   primaryKeyPropertyApiName: "assetId",
-  titlePropertyApiName: "name",
+  titlePropertyApiName: "assetId",
+  implementsInterfaces: interfaceMapping,
   properties: {
     assetId: str(),
     aggregateId: str(),
@@ -41,380 +140,385 @@ export const flexibilityAsset = defineObject({
     responseTimeMin: dbl(),
     durationMin: dbl(),
     shiftableKw: dbl(),
-    advanceWindowH: dbl(),
-    deferWindowH: dbl(),
-    availability: dbl(),
-    responsiveness: dbl(),
-    energyCapacityKwh: dbl(),
-    shiftability: dbl(),
-    flexValue: dbl(),
-    tier: str(),
-    bestUse: str(),
-    sourcing: str(),
-    source: str(),
-    egressPermitted: bool(),
-    dryRunVerified: bool(),
-    executionMode: str(),
-    validationDigest: str(),
-    status: str(),
-    recordedAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
   },
 });
 
-export const resourceClassAggregate = defineObject({
+export const objResourceClassAggregate = defineObject({
   apiName: "ResourceClassAggregate",
   displayName: "Resource Class Aggregate",
   pluralDisplayName: "Resource Class Aggregates",
+  description: "An aggregate view of all flexibility assets within a single resource class, computing class-level metrics and tier distributions.",
   primaryKeyPropertyApiName: "aggregateId",
-  titlePropertyApiName: "resourceClass",
+  titlePropertyApiName: "aggregateId",
+  implementsInterfaces: interfaceMapping,
   properties: {
     aggregateId: str(),
     resourceClass: str(),
-    bestUse: str(),
+    totalCapacityKwh: dbl(),
+    totalShiftableKw: dbl(),
+    avgFlexValue: dbl(),
     assetCount: int(),
-    totalFlexValue: dbl(),
-    meanResponsiveness: dbl(),
-    targetAssetCount: int(),
-    coverageGap: int(),
-    egressPermitted: bool(),
-    dryRunVerified: bool(),
-    executionMode: str(),
-    validationDigest: str(),
-    status: str(),
-    computedAt: ts(),
+    fastFlexCount: int(),
+    assetId: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
   },
 });
 
-export const flexibilityLedgerTx = defineObject({
+export const objFlexibilityLedgerTx = defineObject({
   apiName: "FlexibilityLedgerTx",
-  displayName: "Flexibility Ledger Tx",
-  pluralDisplayName: "Flexibility Ledger Txs",
+  displayName: "Flexibility Ledger Transaction",
+  pluralDisplayName: "Flexibility Ledger Transactions",
+  description: "An immutable ledger entry recording a flexibility adjustment — a shift in energy draw commitment for an asset.",
   primaryKeyPropertyApiName: "txId",
-  titlePropertyApiName: "txCid",
+  titlePropertyApiName: "txId",
+  implementsInterfaces: interfaceMapping,
   properties: {
     txId: str(),
     assetId: str(),
-    asOf: str(),
-    prevCid: str(),
-    txCid: str(),
-    datomCount: int(),
-    datomsJson: str(),
-    derivedFlag: bool(),
-    sourcing: str(),
-    egressPermitted: bool(),
-    dryRunVerified: bool(),
-    executionMode: str(),
-    validationDigest: str(),
-    status: str(),
-    appendedAt: ts(),
+    direction: str(),
+    shiftKw: dbl(),
+    shiftHours: dbl(),
+    flexValueDelta: dbl(),
+    gateCheck: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
   },
 });
 
-export const mioFlowClaim = defineObject({
+export const objMioFlowClaim = defineObject({
   apiName: "MioFlowClaim",
   displayName: "Mio Flow Claim",
   pluralDisplayName: "Mio Flow Claims",
+  description: "A claim (R1) that a flexibility asset has been actually used, producing a mio flow-improvement record on the verification backbone.",
   primaryKeyPropertyApiName: "claimId",
-  titlePropertyApiName: "name",
+  titlePropertyApiName: "claimId",
+  implementsInterfaces: interfaceMapping,
   properties: {
     claimId: str(),
     assetId: str(),
-    name: str(),
     flowClass: str(),
-    sourceActor: str(),
-    orderDeltaKwh: dbl(),
-    baselineMethod: str(),
-    additionality: dbl(),
-    measurementSource: str(),
-    doubleCountKey: str(),
-    leakage: dbl(),
+    claimedKwh: dbl(),
+    claimedAt: ts(),
+    verificationStatus: str(),
     rewardMechanism: str(),
-    cash: dbl(),
-    egressPermitted: bool(),
-    dryRunVerified: bool(),
-    executionMode: str(),
-    validationDigest: str(),
-    status: str(),
-    preparedAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
   },
 });
 
-export const tawamiBuildVerification = defineObject({
+export const objTawamiBuildVerification = defineObject({
   apiName: "TawamiBuildVerification",
   displayName: "Tawami Build Verification",
   pluralDisplayName: "Tawami Build Verifications",
+  description: "A verification record confirming that a tawami build artifact passes all gates and ontology checks.",
   primaryKeyPropertyApiName: "verificationId",
-  titlePropertyApiName: "packageId",
+  titlePropertyApiName: "verificationId",
+  implementsInterfaces: interfaceMapping,
   properties: {
     verificationId: str(),
-    packageId: str(),
-    version: str(),
-    executionPlane: str(),
-    sdkSha256: str(),
-    runtimePinSha256: str(),
-    consentCssSha256: str(),
-    cljsTextPinSha256: str(),
-    cljkSuitesPassed: int(),
-    zeroShellAndMjsVerified: bool(),
-    egressPermitted: bool(),
-    noServerKeyVerified: bool(),
-    dryRunVerified: bool(),
-    executionMode: str(),
-    validationDigest: str(),
-    status: str(),
+    buildDigest: str(),
+    gateResults: str(),
+    allGatesPassed: bool(),
+    ontologyValid: bool(),
+    sdkGenerated: bool(),
     verifiedAt: ts(),
+    aggregateId: str(),
+    claimId: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
   },
 });
 
-// ── LinkTypes (3) ────────────────────────────────────────────────────────────
+export const linkAssetBelongsToAggregate = defineLink({
+  apiName: "assetBelongsToAggregate",
+  one: {
+    object: objFlexibilityAsset,
+    metadata: {
+      apiName: "assets",
+      displayName: "assets",
+      pluralDisplayName: "assets",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objResourceClassAggregate,
+    metadata: {
+      apiName: "aggregate",
+      displayName: "aggregate",
+      pluralDisplayName: "aggregate",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "assetId",
+});
 
-export const classAggregateAssets = defineLink({
-  apiName: "class-aggregate-assets",
-  one: { object: resourceClassAggregate, metadata: { apiName: "assets" } },
-  toMany: { object: flexibilityAsset, metadata: { apiName: "classAggregate" } },
+export const linkAssetHasLedgerTx = defineLink({
+  apiName: "assetHasLedgerTx",
+  one: {
+    object: objFlexibilityAsset,
+    metadata: {
+      apiName: "ledgerTransactions",
+      displayName: "ledgerTransactions",
+      pluralDisplayName: "ledgerTransactions",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objFlexibilityLedgerTx,
+    metadata: {
+      apiName: "asset",
+      displayName: "asset",
+      pluralDisplayName: "asset",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "assetId",
+});
+
+export const linkAssetUsedInFlowClaim = defineLink({
+  apiName: "assetUsedInFlowClaim",
+  one: {
+    object: objFlexibilityAsset,
+    metadata: {
+      apiName: "flowClaims",
+      displayName: "flowClaims",
+      pluralDisplayName: "flowClaims",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objMioFlowClaim,
+    metadata: {
+      apiName: "asset",
+      displayName: "asset",
+      pluralDisplayName: "asset",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "assetId",
+});
+
+export const linkAggregateVerifiedByBuild = defineLink({
+  apiName: "aggregateVerifiedByBuild",
+  one: {
+    object: objResourceClassAggregate,
+    metadata: {
+      apiName: "buildVerifications",
+      displayName: "buildVerifications",
+      pluralDisplayName: "buildVerifications",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objTawamiBuildVerification,
+    metadata: {
+      apiName: "aggregate",
+      displayName: "aggregate",
+      pluralDisplayName: "aggregate",
+      visibility: "NORMAL",
+    },
+  },
   manyForeignKeyProperty: "aggregateId",
 });
 
-export const assetLedgerTxs = defineLink({
-  apiName: "asset-ledger-txs",
-  one: { object: flexibilityAsset, metadata: { apiName: "ledgerTxs" } },
-  toMany: { object: flexibilityLedgerTx, metadata: { apiName: "asset" } },
-  manyForeignKeyProperty: "assetId",
+export const linkFlowClaimVerifiedByBuild = defineLink({
+  apiName: "flowClaimVerifiedByBuild",
+  one: {
+    object: objMioFlowClaim,
+    metadata: {
+      apiName: "buildVerifications",
+      displayName: "buildVerifications",
+      pluralDisplayName: "buildVerifications",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objTawamiBuildVerification,
+    metadata: {
+      apiName: "flowClaim",
+      displayName: "flowClaim",
+      pluralDisplayName: "flowClaim",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "claimId",
 });
 
-export const assetMioClaims = defineLink({
-  apiName: "asset-mio-claims",
-  one: { object: flexibilityAsset, metadata: { apiName: "mioClaims" } },
-  toMany: { object: mioFlowClaim, metadata: { apiName: "asset" } },
-  manyForeignKeyProperty: "assetId",
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "tawamiFlexibilityOntologyToRepositoryAnchor",
+  one: {
+    object: extRepositoryAnchor as unknown as ObjectType,
+    metadata: {
+      apiName: "tawamiFlexibilityOntologyGovernedRecords",
+      displayName: "tawamiFlexibilityOntologyGovernedRecords",
+      pluralDisplayName: "tawamiFlexibilityOntologyGovernedRecords",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objFlexibilityAsset,
+    metadata: {
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "repositoryAnchorId",
 });
 
-// ── ActionTypes (5) ──────────────────────────────────────────────────────────
+export const linkToCanonicalParent = defineLink({
+  apiName: "tawamiFlexibilityOntologyToCanonicalParent",
+  one: {
+    object: extCanonicalParent as unknown as ObjectType,
+    metadata: {
+      apiName: "tawamiFlexibilityOntologyDomainItems",
+      displayName: "tawamiFlexibilityOntologyDomainItems",
+      pluralDisplayName: "tawamiFlexibilityOntologyDomainItems",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objFlexibilityAsset,
+    metadata: {
+      apiName: "canonicalDomain",
+      displayName: "canonicalDomain",
+      pluralDisplayName: "canonicalDomain",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "canonicalTargetId",
+});
 
-export const registerFlexibilityAsset = defineCreateObjectAction({
-  objectType: flexibilityAsset,
+export const actionRegisterFlexibilityAsset = defineCreateObjectAction({
+  objectType: objFlexibilityAsset,
   apiName: "register-flexibility-asset",
   displayName: "Register Flexibility Asset",
-  description:
-    "Register an observation-only flexibility asset under Tawami charter gates G1-G7 (VALIDATE_ONLY -> VALIDATE_AND_EXECUTE).",
-  primaryKeyOption: "userInput",
+  description: "Register a new shiftable energy resource as a flexibility asset, computing initial flex-value and assigning tier and best-use mio flow-class.",
+  status: "active",
   parameterConfiguration: {
-    assetId: { customParameterType: "string", required: true },
-    aggregateId: { customParameterType: "string", required: true },
-    name: { customParameterType: "string", required: true },
-    resourceClass: {
-      customParameterType: "string",
-      required: true,
-      allowedValues: oneOf(RESOURCE_CLASSES),
-    },
-    responseTimeMin: { customParameterType: "double", required: true },
-    durationMin: { customParameterType: "double", required: true },
-    shiftableKw: { customParameterType: "double", required: true },
-    advanceWindowH: { customParameterType: "double", required: true },
-    deferWindowH: { customParameterType: "double", required: true },
-    availability: { customParameterType: "double", required: true },
-    responsiveness: { customParameterType: "double", required: true },
-    energyCapacityKwh: { customParameterType: "double", required: true },
-    shiftability: { customParameterType: "double", required: true },
-    flexValue: { customParameterType: "double", required: true },
-    tier: {
-      customParameterType: "string",
-      required: true,
-      allowedValues: oneOf(FLEX_TIERS),
-    },
-    bestUse: {
-      customParameterType: "string",
-      required: true,
-      allowedValues: oneOf(BEST_USE_CLASSES),
-    },
-    sourcing: {
-      customParameterType: "string",
-      required: true,
-      allowedValues: oneOf(SOURCING_MODES),
-    },
-    source: { customParameterType: "string", required: true },
-    egressPermitted: { customParameterType: "boolean", required: true },
-    dryRunVerified: { customParameterType: "boolean", required: true },
-    executionMode: {
-      customParameterType: "string",
-      required: true,
-      allowedValues: oneOf(EXECUTION_MODES),
-    },
-    validationDigest: { customParameterType: "string", required: true },
-    status: {
-      customParameterType: "string",
-      required: true,
-      allowedValues: oneOf(OPERATION_STATUSES),
-    },
-    recordedAt: { customParameterType: "timestamp", required: true },
+    assetId: reqStr(),
+    aggregateId: reqStr(),
+    name: reqStr(),
+    resourceClass: reqStr(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
   },
 });
 
-export const computeClassAggregate = defineCreateObjectAction({
-  objectType: resourceClassAggregate,
+export const actionComputeClassAggregate = defineCreateObjectAction({
+  objectType: objResourceClassAggregate,
   apiName: "compute-class-aggregate",
   displayName: "Compute Class Aggregate",
-  description:
-    "Compute aggregate-first resource-class flexibility totals (G2 aggregate-only, zero per-person profiles).",
-  primaryKeyOption: "userInput",
+  description: "Recompute aggregate metrics for a resource class, including total capacity, tier distribution, and composite aggregate score.",
+  status: "active",
   parameterConfiguration: {
-    aggregateId: { customParameterType: "string", required: true },
-    resourceClass: {
-      customParameterType: "string",
-      required: true,
-      allowedValues: oneOf(RESOURCE_CLASSES),
-    },
-    bestUse: {
-      customParameterType: "string",
-      required: true,
-      allowedValues: oneOf(BEST_USE_CLASSES),
-    },
-    assetCount: { customParameterType: "integer", required: true },
-    totalFlexValue: { customParameterType: "double", required: true },
-    meanResponsiveness: { customParameterType: "double", required: true },
-    targetAssetCount: { customParameterType: "integer", required: true },
-    coverageGap: { customParameterType: "integer", required: true },
-    egressPermitted: { customParameterType: "boolean", required: true },
-    dryRunVerified: { customParameterType: "boolean", required: true },
-    executionMode: {
-      customParameterType: "string",
-      required: true,
-      allowedValues: oneOf(EXECUTION_MODES),
-    },
-    validationDigest: { customParameterType: "string", required: true },
-    status: {
-      customParameterType: "string",
-      required: true,
-      allowedValues: oneOf(OPERATION_STATUSES),
-    },
-    computedAt: { customParameterType: "timestamp", required: true },
+    aggregateId: reqStr(),
+    resourceClass: reqStr(),
+    totalCapacityKwh: reqDbl(),
+    totalShiftableKw: reqDbl(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
   },
 });
 
-export const appendFlexibilityTx = defineCreateObjectAction({
-  objectType: flexibilityLedgerTx,
-  apiName: "append-flexibility-tx",
-  displayName: "Append Flexibility Tx",
-  description:
-    "Append a content-addressed SHA-256 chained Kotoba EAVT Datom transaction to the flexibility ledger (G4).",
-  primaryKeyOption: "userInput",
-  parameterConfiguration: {
-    txId: { customParameterType: "string", required: true },
-    assetId: { customParameterType: "string", required: true },
-    asOf: { customParameterType: "string", required: true },
-    prevCid: { customParameterType: "string", required: true },
-    txCid: { customParameterType: "string", required: true },
-    datomCount: { customParameterType: "integer", required: true },
-    datomsJson: { customParameterType: "string", required: true },
-    derivedFlag: { customParameterType: "boolean", required: true },
-    sourcing: {
-      customParameterType: "string",
-      required: true,
-      allowedValues: oneOf(SOURCING_MODES),
-    },
-    egressPermitted: { customParameterType: "boolean", required: true },
-    dryRunVerified: { customParameterType: "boolean", required: true },
-    executionMode: {
-      customParameterType: "string",
-      required: true,
-      allowedValues: oneOf(EXECUTION_MODES),
-    },
-    validationDigest: { customParameterType: "string", required: true },
-    status: {
-      customParameterType: "string",
-      required: true,
-      allowedValues: oneOf(OPERATION_STATUSES),
-    },
-    appendedAt: { customParameterType: "timestamp", required: true },
-  },
-});
-
-export const prepareMioFlowClaim = defineCreateObjectAction({
-  objectType: mioFlowClaim,
-  apiName: "prepare-mio-flow-claim",
-  displayName: "Prepare Mio Flow Claim",
-  description:
-    "Prepare a non-monetary (cash === 0) moyai reciprocity flow-improvement claim for the mio verification backbone (G5, R1 seam).",
-  primaryKeyOption: "userInput",
-  parameterConfiguration: {
-    claimId: { customParameterType: "string", required: true },
-    assetId: { customParameterType: "string", required: true },
-    name: { customParameterType: "string", required: true },
-    flowClass: {
-      customParameterType: "string",
-      required: true,
-      allowedValues: oneOf(BEST_USE_CLASSES),
-    },
-    sourceActor: { customParameterType: "string", required: true },
-    orderDeltaKwh: { customParameterType: "double", required: true },
-    baselineMethod: { customParameterType: "string", required: true },
-    additionality: { customParameterType: "double", required: true },
-    measurementSource: {
-      customParameterType: "string",
-      required: true,
-      allowedValues: oneOf(MEASUREMENT_SOURCES),
-    },
-    doubleCountKey: { customParameterType: "string", required: true },
-    leakage: { customParameterType: "double", required: true },
-    rewardMechanism: {
-      customParameterType: "string",
-      required: true,
-      allowedValues: oneOf(REWARD_MECHANISMS),
-    },
-    cash: { customParameterType: "double", required: true },
-    egressPermitted: { customParameterType: "boolean", required: true },
-    dryRunVerified: { customParameterType: "boolean", required: true },
-    executionMode: {
-      customParameterType: "string",
-      required: true,
-      allowedValues: oneOf(EXECUTION_MODES),
-    },
-    validationDigest: { customParameterType: "string", required: true },
-    status: {
-      customParameterType: "string",
-      required: true,
-      allowedValues: oneOf(OPERATION_STATUSES),
-    },
-    preparedAt: { customParameterType: "timestamp", required: true },
-  },
-});
-
-export const recordTawamiVerification = defineCreateObjectAction({
-  objectType: tawamiBuildVerification,
+export const actionRecordTawamiVerification = defineCreateObjectAction({
+  objectType: objTawamiBuildVerification,
   apiName: "record-tawami-verification",
   displayName: "Record Tawami Verification",
-  description:
-    "Record deterministic OSDK SHA-256, vendor pin integrity, zero-.sh/.mjs hygiene, and G7 local-only verification.",
-  primaryKeyOption: "userInput",
+  description: "Record a build verification result, checking all gates G1–G7 and ontology schema validity.",
+  status: "active",
   parameterConfiguration: {
-    verificationId: { customParameterType: "string", required: true },
-    packageId: { customParameterType: "string", required: true },
-    version: { customParameterType: "string", required: true },
-    executionPlane: {
-      customParameterType: "string",
-      required: true,
-      allowedValues: oneOf(EXECUTION_PLANES),
-    },
-    sdkSha256: { customParameterType: "string", required: true },
-    runtimePinSha256: { customParameterType: "string", required: true },
-    consentCssSha256: { customParameterType: "string", required: true },
-    cljsTextPinSha256: { customParameterType: "string", required: true },
-    cljkSuitesPassed: { customParameterType: "integer", required: true },
-    zeroShellAndMjsVerified: { customParameterType: "boolean", required: true },
-    egressPermitted: { customParameterType: "boolean", required: true },
-    noServerKeyVerified: { customParameterType: "boolean", required: true },
-    dryRunVerified: { customParameterType: "boolean", required: true },
-    executionMode: {
-      customParameterType: "string",
-      required: true,
-      allowedValues: oneOf(EXECUTION_MODES),
-    },
-    validationDigest: { customParameterType: "string", required: true },
-    status: {
-      customParameterType: "string",
-      required: true,
-      allowedValues: oneOf(OPERATION_STATUSES),
-    },
-    verifiedAt: { customParameterType: "timestamp", required: true },
+    verificationId: reqStr(),
+    buildDigest: reqStr(),
+    gateResults: reqStr(),
+    allGatesPassed: reqBool(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionPrepareMioFlowClaim = defineCreateObjectAction({
+  objectType: objMioFlowClaim,
+  apiName: "prepare-mio-flow-claim",
+  displayName: "Prepare Mio Flow Claim",
+  description: "Prepare a new mio flow-improvement claim (R1) for a flexibility asset that has been used, linking it to the mio verification backbone.",
+  status: "active",
+  parameterConfiguration: {
+    claimId: reqStr(),
+    assetId: reqStr(),
+    flowClass: reqStr(),
+    claimedKwh: reqDbl(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionAppendFlexibilityTx = defineCreateObjectAction({
+  objectType: objFlexibilityLedgerTx,
+  apiName: "append-flexibility-tx",
+  displayName: "Append Flexibility Ledger Transaction",
+  description: "Append an immutable ledger transaction recording a flexibility shift (advance or defer) for an asset, with gate checks applied.",
+  status: "active",
+  parameterConfiguration: {
+    txId: reqStr(),
+    assetId: reqStr(),
+    direction: reqStr(),
+    shiftKw: reqDbl(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
   },
 });

@@ -2,6 +2,7 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { FlexibilityAsset } from './FlexibilityAsset.js';
+import type { TawamiBuildVerification } from './TawamiBuildVerification.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,37 +18,29 @@ import type {
 
 export namespace MioFlowClaim {
   export type PropertyKeys =
-    | 'additionality'
     | 'assetId'
-    | 'baselineMethod'
-    | 'cash'
+    | 'canonicalTargetId'
+    | 'claimedAt'
+    | 'claimedKwh'
     | 'claimId'
-    | 'doubleCountKey'
-    | 'dryRunVerified'
+    | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
     | 'flowClass'
-    | 'leakage'
-    | 'measurementSource'
-    | 'name'
-    | 'orderDeltaKwh'
-    | 'preparedAt'
+    | 'governanceStatus'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'rewardMechanism'
-    | 'sourceActor'
-    | 'status'
-    | 'validationDigest';
+    | 'updatedAt'
+    | 'validationDigest'
+    | 'verificationStatus';
 
   export interface Links {
     readonly asset: $SingleLinkAccessor<FlexibilityAsset>;
+    readonly buildVerifications: TawamiBuildVerification.ObjectSet;
   }
 
   export interface Props {
-    /**
-     *   property status: active
-     *
-     *   display name: 'Additionality'
-     */
-    readonly additionality: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -57,15 +50,21 @@ export namespace MioFlowClaim {
     /**
      *   property status: active
      *
-     *   display name: 'BaselineMethod'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly baselineMethod: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Cash'
+     *   display name: 'ClaimedAt'
      */
-    readonly cash: $PropType['double'] | undefined;
+    readonly claimedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ClaimedKwh'
+     */
+    readonly claimedKwh: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -75,15 +74,9 @@ export namespace MioFlowClaim {
     /**
      *   property status: active
      *
-     *   display name: 'DoubleCountKey'
+     *   display name: 'CreatedAt'
      */
-    readonly doubleCountKey: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'DryRunVerified'
-     */
-    readonly dryRunVerified: $PropType['boolean'] | undefined;
+    readonly createdAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -105,33 +98,21 @@ export namespace MioFlowClaim {
     /**
      *   property status: active
      *
-     *   display name: 'Leakage'
+     *   display name: 'GovernanceStatus'
      */
-    readonly leakage: $PropType['double'] | undefined;
+    readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'MeasurementSource'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly measurementSource: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Name'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly name: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'OrderDeltaKwh'
-     */
-    readonly orderDeltaKwh: $PropType['double'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'PreparedAt'
-     */
-    readonly preparedAt: $PropType['timestamp'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -141,21 +122,21 @@ export namespace MioFlowClaim {
     /**
      *   property status: active
      *
-     *   display name: 'SourceActor'
+     *   display name: 'UpdatedAt'
      */
-    readonly sourceActor: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'Status'
-     */
-    readonly status: $PropType['string'] | undefined;
+    readonly updatedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerificationStatus'
+     */
+    readonly verificationStatus: $PropType['string'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -186,7 +167,7 @@ export interface MioFlowClaim extends $ObjectTypeDefinition {
     strictProps: MioFlowClaim.StrictProps;
     requiredProps: 'claimId';
     apiName: 'MioFlowClaim';
-    description: undefined;
+    description: 'A claim (R1) that a flexibility asset has been actually used, producing a mio flow-improvement record on the verification backbone.';
     displayName: 'Mio Flow Claim';
     icon: {
       type: 'blueprint';
@@ -194,21 +175,20 @@ export interface MioFlowClaim extends $ObjectTypeDefinition {
       name: 'cube';
     };
     implements: [];
-    interfaceMap: {};
-    inverseInterfaceMap: {};
+    interfaceMap: {
+      'gov.DomainGovernedArtifact': {};
+    };
+    inverseInterfaceMap: {
+      'gov.DomainGovernedArtifact': {};
+    };
     links: {
       asset: $ObjectMetadata.Link<FlexibilityAsset, false>;
+      buildVerifications: $ObjectMetadata.Link<TawamiBuildVerification, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'claimId';
     primaryKeyType: 'string';
     properties: {
-      /**
-       *   property status: active
-       *
-       *   display name: 'Additionality'
-       */
-      additionality: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -218,15 +198,21 @@ export interface MioFlowClaim extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'BaselineMethod'
+       *   display name: 'CanonicalTargetId'
        */
-      baselineMethod: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Cash'
+       *   display name: 'ClaimedAt'
        */
-      cash: $PropertyDef<'double', 'nullable', 'single'>;
+      claimedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ClaimedKwh'
+       */
+      claimedKwh: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -236,15 +222,9 @@ export interface MioFlowClaim extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'DoubleCountKey'
+       *   display name: 'CreatedAt'
        */
-      doubleCountKey: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'DryRunVerified'
-       */
-      dryRunVerified: $PropertyDef<'boolean', 'nullable', 'single'>;
+      createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -266,33 +246,21 @@ export interface MioFlowClaim extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'Leakage'
+       *   display name: 'GovernanceStatus'
        */
-      leakage: $PropertyDef<'double', 'nullable', 'single'>;
+      governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MeasurementSource'
+       *   display name: 'OntologyVerificationState'
        */
-      measurementSource: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Name'
+       *   display name: 'RepositoryAnchorId'
        */
-      name: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'OrderDeltaKwh'
-       */
-      orderDeltaKwh: $PropertyDef<'double', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'PreparedAt'
-       */
-      preparedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -302,25 +270,25 @@ export interface MioFlowClaim extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'SourceActor'
+       *   display name: 'UpdatedAt'
        */
-      sourceActor: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'Status'
-       */
-      status: $PropertyDef<'string', 'nullable', 'single'>;
+      updatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerificationStatus'
+       */
+      verificationStatus: $PropertyDef<'string', 'nullable', 'single'>;
     };
     rid: 'ri.MioFlowClaim';
     status: 'ACTIVE';
-    titleProperty: 'name';
+    titleProperty: 'claimId';
     type: 'object';
     visibility: undefined;
   };

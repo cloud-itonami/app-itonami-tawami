@@ -1,0 +1,127 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-tawami
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.tawamiflexibilityontology.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:verification-state :hypothesis)
+  (:as-of "2026-12-16")
+  (:authority "cloud-itonami/app-itonami-tawami")
+  (:iri-base "https://itonami.cloud/ns/tawami-flexibility-ontology#")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba" "itonami/ontology/oac-keisan-shushu.kotoba"])
+
+  (class :tawami-flexibility-ontology/FlexibilityAsset
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :tawami-flexibility-ontology/assetId)
+    (:required [:tawami-flexibility-ontology/assetId :tawami-flexibility-ontology/aggregateId :tawami-flexibility-ontology/name :tawami-flexibility-ontology/resourceClass :tawami-flexibility-ontology/responseTimeMin :tawami-flexibility-ontology/durationMin :tawami-flexibility-ontology/shiftableKw])
+    (:invariant "flexValue must equal energyCapacityKwh × availability × responsiveness × (0.5 + 0.5·shiftability); tier must be one of fast-flex, mid-flex,")
+    (:meaning "Domain entity representing a shiftable energy resource scored for temporal flexibility value."))
+
+  (class :tawami-flexibility-ontology/ResourceClassAggregate
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :tawami-flexibility-ontology/aggregateId)
+    (:required [:tawami-flexibility-ontology/aggregateId :tawami-flexibility-ontology/resourceClass :tawami-flexibility-ontology/totalCapacityKwh :tawami-flexibility-ontology/totalShiftableKw :tawami-flexibility-ontology/avgFlexValue :tawami-flexibility-ontology/assetCount :tawami-flexibility-ontology/fastFlexCount :tawami-flexibility-ontology/assetId])
+    (:invariant "assetCount must equal the count of linked FlexibilityAsset objects; totalCapacityKwh must equal the sum of energyCapacityKwh across all link")
+    (:meaning "Aggregation entity computing class-level metrics across all flexibility assets in a resource class."))
+
+  (class :tawami-flexibility-ontology/FlexibilityLedgerTx
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :tawami-flexibility-ontology/txId)
+    (:required [:tawami-flexibility-ontology/txId :tawami-flexibility-ontology/assetId :tawami-flexibility-ontology/direction :tawami-flexibility-ontology/shiftKw :tawami-flexibility-ontology/shiftHours :tawami-flexibility-ontology/flexValueDelta :tawami-flexibility-ontology/gateCheck])
+    (:invariant "direction must be advance or defer; shiftKw must be non-negative; approved must be true only if gateCheck indicates all applicable gates pas")
+    (:meaning "Immutable transaction entity recording a flexibility shift event with gate compliance."))
+
+  (class :tawami-flexibility-ontology/MioFlowClaim
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :tawami-flexibility-ontology/claimId)
+    (:required [:tawami-flexibility-ontology/claimId :tawami-flexibility-ontology/assetId :tawami-flexibility-ontology/flowClass :tawami-flexibility-ontology/claimedKwh :tawami-flexibility-ontology/claimedAt :tawami-flexibility-ontology/verificationStatus :tawami-flexibility-ontology/rewardMechanism])
+    (:invariant "claimedKwh must be non-negative; flowClass must be one of peak-shave, renewable-absorb, compute-routing, flexibility; verificationStatus mus")
+    (:meaning "Claim entity (R1) recording actual flexibility usage and mio flow-improvement attribution."))
+
+  (class :tawami-flexibility-ontology/TawamiBuildVerification
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :tawami-flexibility-ontology/verificationId)
+    (:required [:tawami-flexibility-ontology/verificationId :tawami-flexibility-ontology/buildDigest :tawami-flexibility-ontology/gateResults :tawami-flexibility-ontology/allGatesPassed :tawami-flexibility-ontology/ontologyValid :tawami-flexibility-ontology/sdkGenerated :tawami-flexibility-ontology/verifiedAt :tawami-flexibility-ontology/aggregateId :tawami-flexibility-ontology/claimId])
+    (:invariant "allGatesPassed must be true only if every individual gate result in gateResults is passing; ontologyValid and sdkGenerated must both be true")
+    (:meaning "Verification entity confirming build artifact compliance across all gates."))
+
+  (relation :tawami-flexibility-ontology/assetBelongsToAggregate
+    (:from :tawami-flexibility-ontology/FlexibilityAsset)
+    (:to :tawami-flexibility-ontology/ResourceClassAggregate)
+    (:foreign-key :tawami-flexibility-ontology/assetId))
+
+  (relation :tawami-flexibility-ontology/assetHasLedgerTx
+    (:from :tawami-flexibility-ontology/FlexibilityAsset)
+    (:to :tawami-flexibility-ontology/FlexibilityLedgerTx)
+    (:foreign-key :tawami-flexibility-ontology/assetId))
+
+  (relation :tawami-flexibility-ontology/assetUsedInFlowClaim
+    (:from :tawami-flexibility-ontology/FlexibilityAsset)
+    (:to :tawami-flexibility-ontology/MioFlowClaim)
+    (:foreign-key :tawami-flexibility-ontology/assetId))
+
+  (relation :tawami-flexibility-ontology/aggregateVerifiedByBuild
+    (:from :tawami-flexibility-ontology/ResourceClassAggregate)
+    (:to :tawami-flexibility-ontology/TawamiBuildVerification)
+    (:foreign-key :tawami-flexibility-ontology/aggregateId))
+
+  (relation :tawami-flexibility-ontology/flowClaimVerifiedByBuild
+    (:from :tawami-flexibility-ontology/MioFlowClaim)
+    (:to :tawami-flexibility-ontology/TawamiBuildVerification)
+    (:foreign-key :tawami-flexibility-ontology/claimId))
+
+  (cross-relation :tawami-flexibility-ontology/tawamiFlexibilityOntologyToRepositoryAnchor
+    (:from :tawami-flexibility-ontology/FlexibilityAsset)
+    (:target-ontology "west-manifest.governance-core")
+    (:to :gov/RepositoryAnchor)
+    (:foreign-key :tawami-flexibility-ontology/repositoryAnchorId))
+
+  (cross-relation :tawami-flexibility-ontology/tawamiFlexibilityOntologyToCanonicalParent
+    (:from :tawami-flexibility-ontology/FlexibilityAsset)
+    (:target-ontology "itonami.oac.keisan.shushu")
+    (:to :oac/SekaiShushuDomain)
+    (:foreign-key :tawami-flexibility-ontology/canonicalTargetId))
+
+  (action :tawami-flexibility-ontology/register-flexibility-asset
+    (:target :tawami-flexibility-ontology/FlexibilityAsset)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Register a new shiftable energy resource as a flexibility asset, computing initial flex-value and assigning tier and best-use mio flow-class."))
+
+  (action :tawami-flexibility-ontology/compute-class-aggregate
+    (:target :tawami-flexibility-ontology/ResourceClassAggregate)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Recompute aggregate metrics for a resource class, including total capacity, tier distribution, and composite aggregate score."))
+
+  (action :tawami-flexibility-ontology/record-tawami-verification
+    (:target :tawami-flexibility-ontology/TawamiBuildVerification)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Record a build verification result, checking all gates G1–G7 and ontology schema validity."))
+
+  (action :tawami-flexibility-ontology/prepare-mio-flow-claim
+    (:target :tawami-flexibility-ontology/MioFlowClaim)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Prepare a new mio flow-improvement claim (R1) for a flexibility asset that has been used, linking it to the mio verification backbone."))
+
+  (action :tawami-flexibility-ontology/append-flexibility-tx
+    (:target :tawami-flexibility-ontology/FlexibilityLedgerTx)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Append an immutable ledger transaction recording a flexibility shift (advance or defer) for an asset, with gate checks applied."))
+
+)

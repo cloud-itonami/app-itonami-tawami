@@ -17,20 +17,21 @@ import type {
 
 export namespace FlexibilityLedgerTx {
   export type PropertyKeys =
-    | 'appendedAt'
-    | 'asOf'
     | 'assetId'
-    | 'datomCount'
-    | 'datomsJson'
-    | 'derivedFlag'
-    | 'dryRunVerified'
+    | 'canonicalTargetId'
+    | 'createdAt'
+    | 'direction'
     | 'egressPermitted'
     | 'executionMode'
-    | 'prevCid'
-    | 'sourcing'
-    | 'status'
-    | 'txCid'
+    | 'flexValueDelta'
+    | 'gateCheck'
+    | 'governanceStatus'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'shiftHours'
+    | 'shiftKw'
     | 'txId'
+    | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
@@ -41,45 +42,27 @@ export namespace FlexibilityLedgerTx {
     /**
      *   property status: active
      *
-     *   display name: 'AppendedAt'
-     */
-    readonly appendedAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'AsOf'
-     */
-    readonly asOf: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'AssetId'
      */
     readonly assetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'DatomCount'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly datomCount: $PropType['integer'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'DatomsJson'
+     *   display name: 'CreatedAt'
      */
-    readonly datomsJson: $PropType['string'] | undefined;
+    readonly createdAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'DerivedFlag'
+     *   display name: 'Direction'
      */
-    readonly derivedFlag: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'DryRunVerified'
-     */
-    readonly dryRunVerified: $PropType['boolean'] | undefined;
+    readonly direction: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -95,33 +78,57 @@ export namespace FlexibilityLedgerTx {
     /**
      *   property status: active
      *
-     *   display name: 'PrevCid'
+     *   display name: 'FlexValueDelta'
      */
-    readonly prevCid: $PropType['string'] | undefined;
+    readonly flexValueDelta: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Sourcing'
+     *   display name: 'GateCheck'
      */
-    readonly sourcing: $PropType['string'] | undefined;
+    readonly gateCheck: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Status'
+     *   display name: 'GovernanceStatus'
      */
-    readonly status: $PropType['string'] | undefined;
+    readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TxCid'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly txCid: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ShiftHours'
+     */
+    readonly shiftHours: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ShiftKw'
+     */
+    readonly shiftKw: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'TxId'
      */
     readonly txId: $PropType['string'];
+    /**
+     *   property status: active
+     *
+     *   display name: 'UpdatedAt'
+     */
+    readonly updatedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -158,16 +165,20 @@ export interface FlexibilityLedgerTx extends $ObjectTypeDefinition {
     strictProps: FlexibilityLedgerTx.StrictProps;
     requiredProps: 'txId';
     apiName: 'FlexibilityLedgerTx';
-    description: undefined;
-    displayName: 'Flexibility Ledger Tx';
+    description: 'An immutable ledger entry recording a flexibility adjustment — a shift in energy draw commitment for an asset.';
+    displayName: 'Flexibility Ledger Transaction';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
       name: 'cube';
     };
     implements: [];
-    interfaceMap: {};
-    inverseInterfaceMap: {};
+    interfaceMap: {
+      'gov.DomainGovernedArtifact': {};
+    };
+    inverseInterfaceMap: {
+      'gov.DomainGovernedArtifact': {};
+    };
     links: {
       asset: $ObjectMetadata.Link<FlexibilityAsset, false>;
     };
@@ -178,45 +189,27 @@ export interface FlexibilityLedgerTx extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'AppendedAt'
-       */
-      appendedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'AsOf'
-       */
-      asOf: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'AssetId'
        */
       assetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'DatomCount'
+       *   display name: 'CanonicalTargetId'
        */
-      datomCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'DatomsJson'
+       *   display name: 'CreatedAt'
        */
-      datomsJson: $PropertyDef<'string', 'nullable', 'single'>;
+      createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'DerivedFlag'
+       *   display name: 'Direction'
        */
-      derivedFlag: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'DryRunVerified'
-       */
-      dryRunVerified: $PropertyDef<'boolean', 'nullable', 'single'>;
+      direction: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -232,27 +225,45 @@ export interface FlexibilityLedgerTx extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'PrevCid'
+       *   display name: 'FlexValueDelta'
        */
-      prevCid: $PropertyDef<'string', 'nullable', 'single'>;
+      flexValueDelta: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Sourcing'
+       *   display name: 'GateCheck'
        */
-      sourcing: $PropertyDef<'string', 'nullable', 'single'>;
+      gateCheck: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Status'
+       *   display name: 'GovernanceStatus'
        */
-      status: $PropertyDef<'string', 'nullable', 'single'>;
+      governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TxCid'
+       *   display name: 'OntologyVerificationState'
        */
-      txCid: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ShiftHours'
+       */
+      shiftHours: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ShiftKw'
+       */
+      shiftKw: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -262,13 +273,19 @@ export interface FlexibilityLedgerTx extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'UpdatedAt'
+       */
+      updatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
     rid: 'ri.FlexibilityLedgerTx';
     status: 'ACTIVE';
-    titleProperty: 'txCid';
+    titleProperty: 'txId';
     type: 'object';
     visibility: undefined;
   };
